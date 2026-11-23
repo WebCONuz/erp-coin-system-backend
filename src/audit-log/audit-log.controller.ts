@@ -13,10 +13,13 @@ import { TenantContext } from 'src/auth/decorators/tenant-context.decorator';
 export class AuditLogController {
   constructor(private readonly auditLogService: AuditLogService) {}
 
+  // Yuqori nazorat — tenant adminlari ustidan ham, shuning uchun faqat super_admin va creator
+  // (RolesGuard level bo'yicha: super_admin=90 va undan yuqori). Admin o'z amallari izini ko'rmaydi
   @Get()
-  @Roles('admin', 'super_admin')
+  @Roles('super_admin')
   @ApiOperation({
-    summary: "Audit log tarixi — kim, qachon, qanday amal bajarganini ko'rish",
+    summary:
+      "Audit log tarixi — kim, qachon, qanday amal bajarganini ko'rish (faqat super_admin va creator, ?tenantId= majburiy)",
   })
   findAll(@TenantContext() tenantId: string, @Query() query: QueryAuditLogDto) {
     return this.auditLogService.findAll(query, tenantId);

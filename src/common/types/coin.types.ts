@@ -29,6 +29,14 @@ export interface SkippedSessionCoinItem {
   reason: string;
 }
 
+// Sessiya tekshiruvi orqali yangi yaratilgan coin tranzaksiyasi (audit uchun)
+export interface CreatedSessionCoin {
+  transactionId: string;
+  amount: number;
+  direction: CoinDirection;
+  sourceType: SourceType;
+}
+
 export interface ReplaceSessionCoinsResult {
   // true — avvalgi coinlar qaytarib bo'lmagani uchun hech narsa o'zgarmadi
   skipped: boolean;
@@ -36,6 +44,8 @@ export interface ReplaceSessionCoinsResult {
   reason?: string;
   reversed: number;
   created: number;
+  // Yangi yaratilgan tranzaksiyalar (created ta) — teskari yozuvlar bunga kirmaydi
+  transactions: CreatedSessionCoin[];
   // Faqat ayrim elementlar o'tkazib yuborilganda (masalan jarimaga balans yetmadi)
   skippedItems: SkippedSessionCoinItem[];
 }

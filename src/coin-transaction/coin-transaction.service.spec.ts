@@ -152,6 +152,11 @@ describe('CoinTransactionsService.replaceSessionTransactions', () => {
     expect(result).toMatchObject({ skipped: false, reversed: 0, created: 2 });
     expect(state.balance).toBe(15);
     expect(created.every((c) => c.tenantId === 'tenant-1')).toBe(true);
+    // Audit uchun — yaratilgan yozuvlar ID'lari bilan (ID oldindan beriladi)
+    expect(result.transactions).toEqual([
+      expect.objectContaining({ amount: 5, transactionId: created[0].id }),
+      expect.objectContaining({ amount: 10, transactionId: created[1].id }),
+    ]);
   });
 
   it("o'zgarmagan qayta saqlash — hech narsa yozilmaydi (tarixda ortiqcha juftlik yo'q)", async () => {

@@ -45,6 +45,7 @@ import {
   lockTenantSchedule,
 } from './utils/session-conflicts';
 import { recordChanged } from './utils/attendance-record';
+import { buildSessionCoinAudit } from './utils/session-coin-audit';
 import {
   ALL_SESSION_MANAGED_SOURCE_TYPES,
   ATTENDANCE_EDIT_WINDOW_DAYS,
@@ -1220,6 +1221,27 @@ export class SessionsService {
           results.get(item.studentId)!,
           coinsSkippedFor,
         );
+      }
+
+      // Sessiya bo'yicha bitta audit yozuvi (coin bilan shu tx'da). Coin o'zgarmagan
+      // qayta saqlashda yozilmaydi
+      const auditChanges = buildSessionCoinAudit(
+        mode,
+        ordered.map((p) => p.studentId),
+        results,
+        coinsSkippedFor.length,
+      );
+      if (auditChanges) {
+        await tx.auditLog.create({
+          data: this.audit.data({
+            tenantId,
+            actorId: recordedById,
+            action: AuditActionType.coin_transaction,
+            entityType: AUDIT_ENTITY.session,
+            entityId: sessionId,
+            changes: auditChanges as unknown as Prisma.InputJsonValue,
+          }),
+        });
       }
 
       await this.markChecked(tx, sessionId);

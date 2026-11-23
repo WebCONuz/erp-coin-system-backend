@@ -1000,7 +1000,7 @@ Ruxsat: `admin`, `super_admin`
 
 ### `GET /audit-logs`
 
-Ruxsat: `admin`, `super_admin`
+Ruxsat: `super_admin`, `creator` (`?tenantId=` majburiy). Admin, teacher, student — `403` (yuqori nazorat: tenant adminlari amallari ham shu yerda)
 
 | Query                                                           |                       |
 | --------------------------------------------------------------- | --------------------- |

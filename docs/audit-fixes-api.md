@@ -78,6 +78,7 @@
 | 25 | Boshqa DB xatolari | `400`, `code: "P2003"` kabi Prisma kodi | holatga mos status va o'qiladigan `code` (jadval) | [8](#8-xato-javoblari-formati-va-sorov-idsi) |
 | 26 | `role` obyekti (`/auth/me`, `/users`, `/roles/:id` va h.k.) — `canDelete`, `canManageAdmins`, `canManageUsers`, `isSystem`; `/roles/:id` — `permissions` | bor edi (hech qayerda ishlatilmasdi, `permissions` doim `[]`) | **yo'q** | [9](#9-tozalash) |
 | 27 | O'quvchi holatini o'zgartirish | `DELETE /students/:id` (body bilan) | **`PATCH /students/:id/status`** (DELETE vaqtincha ishlaydi, eskirgan) | [9](#9-tozalash) |
+| 28 | `GET /audit-logs` — admin | `200` | **`403`** — faqat `super_admin` va `creator` | [5](#5-audit-log) |
 
 ---
 
@@ -336,13 +337,22 @@ Timezone `PATCH /tenant-settings` orqali o'zgartirilsa — ko'pi bilan 1 daqiqad
 
 ## 5. Audit log
 
-`GET /audit-logs` (admin, super_admin) avval doim bo'sh qaytardi — hech qanday amal yozilmasdi. Endi quyidagi amallar yoziladi (request/response formati o'zgarmagan).
+`GET /audit-logs` avval doim bo'sh qaytardi — hech qanday amal yozilmasdi. Endi quyidagi amallar yoziladi (request/response formati o'zgarmagan).
+
+**Ruxsat: faqat `super_admin` va `creator`** (`?tenantId=` majburiy). Audit — yuqori nazorat vositasi: tenant adminlari amallari (coin berish, rol o'zgartirish, xaridni tasdiqlash) ham shu yerda, shuning uchun admin, teacher va student uni ko'ra olmaydi — `403`:
+
+```json
+{ "statusCode": 403, "error": "Forbidden", "message": "Bu amalni bajarish uchun super_admin huquqi kerak", "path": "/api/audit-logs", "requestId": "…" }
+```
+
+Frontend: "Audit log" menyusi va undagi tarix bo'limlarini faqat `super_admin` / `creator` (`role.level >= 90`) ga ko'rsating.
 
 | Amal | `actionType` | `entityType` | `entityId` | `changes` (asosiy maydonlar) |
 | --- | --- | --- | --- | --- |
 | Qo'lda coin (`POST /coin-transactions/manual`) | `coin_transaction` | `CoinTransaction` | tranzaksiya | `studentId`, `amount`, `direction`, `sourceType`, `ruleId`, `groupId`, `sessionId` |
 | Bulk coin / qoidani qo'llash | `coin_transaction` | `CoinOperation` | operatsiya ID'si | `kind` (`bulk_manual` / `apply_rule`), `amount`, `direction`, `transactions[]` (`studentId`, `transactionId`), `failedCount` |
 | Tranzaksiyani bekor qilish | `coin_transaction` | `CoinTransaction` | asl tranzaksiya | `operation: "cancel"`, `reversalTransactionId`, `amount`, `direction` |
+| Yo'qlama / natija coinlari (`POST /sessions/:id/attendance`, `/results`) | `coin_transaction` | `Session` | sessiya | `kind` (`attendance` / `results`), `transactions[]` (`studentId`, `transactionId`, `amount`, `direction`), `reversedCount`, `skippedCount` |
 | Coin qoidasi yaratish / tahrirlash / o'chirish | `create` / `update` / `delete` | `CoinRule` | qoida | yuborilgan maydonlar, `before` |
 | User yaratish | `create` | `User` | user | `username`, `fullName`, `role` |
 | User tahrirlash | `update` (rol o'zgarsa `assign`) | `User` | user | yuborilgan maydonlar; rol o'zgarsa `roleFrom`, `roleTo` |
@@ -357,11 +367,12 @@ Timezone `PATCH /tenant-settings` orqali o'zgartirilsa — ko'pi bilan 1 daqiqad
 | Tenant yaratish / tahrirlash / faollashtirish (super_admin) | `create` / `update` / `archive` / `restore` | `Tenant` | tenant | yuborilgan maydonlar |
 
 - Har bir yozuvda: amalni bajargan user (`createdByUser`), vaqt, IP manzil (`ipAddress`), brauzer (`userAgent`).
+- Yo'qlama/natija — **sessiya bo'yicha bitta yozuv** (har bir o'quvchiga alohida emas). Faqat coin o'zgarganda yoziladi: o'zgartirmasdan qayta saqlashda audit yozuvi qo'shilmaydi. `transactions` — shu saqlashda yangi berilgan/ayirilgan coinlar; `reversedCount` — bekor qilingan avvalgi coinlar soni; `skippedCount` — `coinsSkippedFor` dagi yozuvlar soni. Sessiya tarixi: `GET /audit-logs?entityType=Session&entityId=<sessionId>`.
 - Parol, token kabi maxfiy qiymatlar `changes` ga yozilmaydi.
 - Coin, xarid, sessiya, qoida, parol, arxivlash amallari audit bilan **bitta tranzaksiyada** saqlanadi — amal bo'lsa, izi ham bor.
 - Filtrlar: `actionType`, `entityType` (jadvaldagi qiymatlar), `entityId` (masalan bitta o'quvchi yoki xarid tarixi), `userId` (kim bajargan), `fromDate` / `toDate`.
 
-Frontend tavsiyasi: o'quvchi/xarid sahifasida "Tarix" bo'limi — `GET /audit-logs?entityId=<id>`.
+Frontend tavsiyasi: super_admin panelida o'quvchi/xarid/sessiya sahifasida "Tarix" bo'limi — `GET /audit-logs?tenantId=<id>&entityId=<id>`.
 
 ---
 
@@ -548,6 +559,8 @@ Migration'lar (`npx prisma migrate deploy`):
 | Sana | Bosqich | O'zgarish |
 | --- | --- | --- |
 | 2026-11-20 | 1 | Guruhga qo'shishda tenant va rol tekshiruvi, guruh o'qituvchisi roli, coin va xarid faqat faol o'quvchiga, reyting faqat o'quvchilar, student uchun guruhdoshlar telefoni yashirildi, teacher uchun o'quvchi profili ruxsati kengaytirildi |
+| 2026-11-23 | 5 (qo'shimcha) | `GET /audit-logs` — faqat `super_admin` va `creator` (admin endi `403`) |
+| 2026-11-23 | 5 (qo'shimcha) | Yo'qlama va natija coinlari audit log'ga yoziladi — sessiya bo'yicha bitta yozuv (`entityType: Session`), faqat coin o'zgarganda |
 | 2026-11-20 | 9 | `PATCH /students/:id/status`, rol javobidan ishlatilmaydigan maydonlar olib tashlandi, eski avatar fayli o'chiriladi |
 | 2026-11-20 | 8 | Yagona xato formati (`path`, `requestId`), `X-Request-Id` header'i, DB xatolari uchun o'qiladigan kodlar |
 | 2026-11-20 | 7 | Majburiy `Idempotency-Key` (coin berish, bulk, qoida, xarid), `Idempotent-Replayed` header'i, tenant soft delete |

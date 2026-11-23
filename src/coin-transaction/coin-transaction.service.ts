@@ -19,6 +19,7 @@ import {
   TriggerType,
 } from 'src/generated/prisma/enums';
 import {
+  CreatedSessionCoin,
   ExecuteCoinProcessData,
   ReplaceSessionCoinsResult,
   SessionCoinItem,
@@ -535,6 +536,7 @@ export class CoinTransactionsService {
           skipped: false,
           reversed: 0,
           created: 0,
+          transactions: [],
           skippedItems: [],
         });
         continue;
@@ -546,6 +548,7 @@ export class CoinTransactionsService {
           reason: plan.reason,
           reversed: 0,
           created: 0,
+          transactions: [],
           skippedItems: [],
         });
         continue;
@@ -560,8 +563,18 @@ export class CoinTransactionsService {
           ),
         );
       }
+      // ID oldindan beriladi — createMany ID qaytarmaydi, audit esa aniq tranzaksiyani ko'rsatadi
+      const transactions: CreatedSessionCoin[] = [];
       for (const item of plan.creates) {
+        const transactionId = randomUUID();
+        transactions.push({
+          transactionId,
+          amount: item.amount,
+          direction: item.direction,
+          sourceType: item.sourceType,
+        });
         rows.push({
+          id: transactionId,
           amount: item.amount,
           direction: item.direction,
           sourceType: item.sourceType,
@@ -580,6 +593,7 @@ export class CoinTransactionsService {
         skipped: false,
         reversed: plan.reversals.length,
         created: plan.creates.length,
+        transactions,
         skippedItems: plan.skippedItems,
       });
     }

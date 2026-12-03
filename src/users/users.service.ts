@@ -22,12 +22,17 @@ import { AUDIT_ENTITY, definedFields } from 'src/audit-log/utils/audit-entry';
 import { assertCanManageUser, UserManager } from './utils/user-hierarchy';
 import { BCRYPT_ROUNDS } from './constants/password';
 import { releaseUnusedUpload } from 'src/common/utils/upload-cleanup';
+import {
+  AutoLinkedParents,
+  ParentAutoLinkService,
+} from 'src/telegram/links/parent-auto-link.service';
 
 @Injectable()
 export class UsersService {
   constructor(
     private prisma: PrismaService,
     private audit: AuditLogService,
+    private parentAutoLink: ParentAutoLinkService,
   ) {}
 
   // ─── Yaratish ───────────────────────────────────────────────
@@ -38,23 +43,27 @@ export class UsersService {
 
     const passwordHash = await bcrypt.hash(dto.password, BCRYPT_ROUNDS);
 
-    const user = await this.prisma.user.create({
-      data: {
-        username: dto.username,
-        phone: dto.phone,
-        passwordHash,
-        fullName: dto.fullName,
-        email: dto.email,
-        avatarUrl: dto.avatarUrl,
-        parentPhone: dto.parentPhone,
-        tenantId,
-        roleId: dto.roleId,
-        createdById: requester.id,
-        // Wallet user bilan bitta atomik yozuvda yaratiladi
-        wallet: { create: {} },
-      },
-      include: { role: true },
+    const { user, autoLinked } = await this.prisma.$transaction(async (tx) => {
+      const user = await tx.user.create({
+        data: {
+          username: dto.username,
+          phone: dto.phone,
+          passwordHash,
+          fullName: dto.fullName,
+          email: dto.email,
+          avatarUrl: dto.avatarUrl,
+          parentPhone: dto.parentPhone,
+          tenantId,
+          roleId: dto.roleId,
+          createdById: requester.id,
+          // Wallet user bilan bitta atomik yozuvda yaratiladi
+          wallet: { create: {} },
+        },
+        include: { role: true },
+      });
+      return { user, autoLinked: await this.autoLinkParents(tx, user) };
     });
+    await this.parentAutoLink.notify(autoLinked);
 
     await this.audit.recordSafe({
       tenantId,
@@ -70,6 +79,33 @@ export class UsersService {
     });
 
     return user;
+  }
+
+  // Faqat faol o'quvchi va `parentPhone` bor bo'lsa — Telegram'da ota-onani avtomatik ulash
+  private autoLinkParents(
+    tx: Prisma.TransactionClient,
+    user: {
+      id: string;
+      tenantId: string;
+      parentPhone: string | null;
+      isActive: boolean;
+      isDeleted: boolean;
+      role: { name: string };
+    },
+  ): Promise<AutoLinkedParents | null> {
+    if (
+      !user.parentPhone ||
+      !user.isActive ||
+      user.isDeleted ||
+      user.role.name !== 'student'
+    ) {
+      return Promise.resolve(null);
+    }
+    return this.parentAutoLink.linkKnownParents(tx, {
+      id: user.id,
+      tenantId: user.tenantId,
+      parentPhone: user.parentPhone,
+    });
   }
 
   // Username butun tizimda unique (login shu orqali)
@@ -616,7 +652,7 @@ export class UsersService {
     const parentPhoneChanged =
       dto.parentPhone !== undefined && dto.parentPhone !== target.parentPhone;
 
-    const user = await this.prisma.$transaction(async (tx) => {
+    const { user, autoLinked } = await this.prisma.$transaction(async (tx) => {
       const updated = await tx.user.update({
         where: { id },
         data: dto,
@@ -634,8 +670,13 @@ export class UsersService {
           data: { isDeleted: true, deletedAt: new Date() },
         });
       }
-      return updated;
+      // Yangi raqamni avval botda tasdiqlagan ota-onalar avtomatik ulanadi
+      const autoLinked = parentPhoneChanged
+        ? await this.autoLinkParents(tx, updated)
+        : null;
+      return { user: updated, autoLinked };
     });
+    await this.parentAutoLink.notify(autoLinked);
     if (dto.avatarUrl !== undefined && dto.avatarUrl !== target.avatarUrl) {
       await releaseUnusedUpload(this.prisma, target.avatarUrl);
     }

@@ -107,19 +107,21 @@ export class TelegramUpdatesService {
       return;
     }
 
+    // Raqamni ulashish tugmasi ulangan foydalanuvchiga ham chiqadi: keyinchalik shu raqamga
+    // yozilgan yangi farzandlar qayta ulashganda qo'shiladi
+    const contactKeyboard = new Keyboard()
+      .requestContact(t.start.shareContactButton)
+      .resized()
+      .oneTime();
     const active = await this.links.activeLinks(ctx.account.id);
     if (active.length) {
       await ctx.reply(t.start.welcomeBack(active.map(toItem)), {
         parse_mode: 'HTML',
+        reply_markup: contactKeyboard,
       });
       return;
     }
-    await ctx.reply(t.start.welcome, {
-      reply_markup: new Keyboard()
-        .requestContact(t.start.shareContactButton)
-        .resized()
-        .oneTime(),
-    });
+    await ctx.reply(t.start.welcome, { reply_markup: contactKeyboard });
   }
 
   private async onContact(ctx: BotContext) {

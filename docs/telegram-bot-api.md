@@ -39,6 +39,8 @@
 
 - Bitta o'quvchiga ko'pi bilan **4 ta** ota-ona ulanadi.
 - Admin `parentPhone` ni o'zgartirsa, eski raqam orqali **telefon bilan** ulangan ota-onalar avtomatik uziladi. Havola orqali ulanganlar qoladi.
+- Admin o'quvchiga `parentPhone` yozsa (`POST /users` yoki `PATCH /users/:id`), shu raqamni botda **avval tasdiqlagan** (telefon orqali ulangan) ota-onalar bu o'quvchiga ham **avtomatik ulanadi** va botda "✅ Yangi farzand ulandi" xabarini oladi. Frontendda qo'shimcha amal kerak emas. 4 ta ota-ona chegarasi saqlanadi.
+- Ota-ona `/start` da istalgan vaqtda raqamini qayta ulashib, shu raqamga yozilgan yangi farzandlarni qo'shishi mumkin.
 - Ota-ona botda `/uzish` bilan, admin esa panelda ([3](#3-delete-telegramlinksid)) ulanishni uza oladi.
 
 ### Ota-onaga qanday xabarlar boradi
@@ -389,3 +391,4 @@ Ulanish statistikasi (admin dashboard yoki Telegram sahifasi uchun).
 | 2026-12-03 | **Breaking:** `PATCH /users/me` dan `parentPhone` olib tashlandi; admin `parentPhone` ni o'zgartirsa, telefon orqali ulangan ota-onalar uziladi |
 | 2026-12-03 | Admin telefon orqali ulanadi (botda raqam ulashish + panelda tasdiq): `GET /telegram/me` ga `pendingRequest`, yangi `POST /telegram/me/requests/:id/confirm` |
 | 2026-12-03 | Yangi xabar turi `purchase_status` (ota-onaga: sovg'a sotib olindi / tasdiqlandi / topshirildi / bekor qilindi) |
+| 2026-12-03 | Admin `parentPhone` yozganda shu raqamni tasdiqlagan ota-onalar avtomatik ulanadi; botda `/start` ulangan foydalanuvchiga ham "Raqamni ulashish" tugmasini ko'rsatadi |

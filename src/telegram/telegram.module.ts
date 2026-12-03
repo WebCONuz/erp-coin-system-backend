@@ -5,6 +5,7 @@ import { TelegramUpdatesService } from './bot/telegram-updates.service';
 import { PurchaseActionsService } from './bot/purchase-actions.service';
 import { TelegramLinksService } from './links/telegram-links.service';
 import { TelegramPreferencesService } from './links/telegram-preferences.service';
+import { ParentAutoLinkService } from './links/parent-auto-link.service';
 import { TelegramRenderService } from './render/telegram-render.service';
 import { NotificationDispatcherService } from './delivery/notification-dispatcher.service';
 import { DeliverySenderService } from './delivery/delivery-sender.service';
@@ -32,6 +33,9 @@ import { TelegramWebhookController } from './telegram-webhook.controller';
     DeliverySenderService,
     TelegramWorkerService,
     TelegramAdminService,
+    ParentAutoLinkService,
   ],
+  // UsersModule: admin `parentPhone` yozganda ota-onani avtomatik ulash
+  exports: [ParentAutoLinkService],
 })
 export class TelegramModule {}

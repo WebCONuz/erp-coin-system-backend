@@ -65,7 +65,9 @@ export const uz = {
     welcome:
       "Assalomu alaykum! 👋\n\nBu bot orqali farzandingizning davomati, uy vazifasi va natijalari haqida xabar olasiz.\n\nUlanish uchun:\n• o'quv markazi bergan havola yoki QR kodni oching, yoki\n• pastdagi tugma orqali telefon raqamingizni ulashing (raqam markazdagi ota-ona raqamiga mos bo'lishi kerak).",
     welcomeBack: (items: LinkedItem[]) =>
-      `Assalomu alaykum! 👋\n\nUlangan:\n${list(items)}\n\n/sozlamalar — xabar turlari\n/uzish — ulanishni uzish`,
+      `Assalomu alaykum! 👋\n\nUlangan:\n${list(items)}\n\n/sozlamalar — xabar turlari\n/uzish — ulanishni uzish
+
+Farzand ro'yxatda yo'q bo'lsa, pastdagi tugma orqali raqamingizni qayta ulashing — shu raqamga yozilgan barcha farzandlar qo'shiladi.`,
     shareContactButton: '📱 Raqamni ulashish',
   },
 
@@ -95,6 +97,12 @@ Ulanishni tasdiqlash uchun 15 daqiqa ichida admin panelga kiring: <b>Sozlamalar 
       `✅ <b>${e(fullName)}</b>, siz ${e(tenantName)} admini sifatida ulandingiz.
 
 Yangi sovg'a xaridlari shu yerga keladi va ularni shu yerdan tasdiqlashingiz mumkin.`,
+    // Admin o'quvchiga shu ota-onaning (avval tasdiqlangan) raqamini yozdi
+    childAutoLinked: (item: LinkedItem) =>
+      `✅ Yangi farzand ulandi:
+${list([item])}
+
+/sozlamalar — xabar turlarini tanlash.`,
     phoneLimited: (items: LinkedItem[], max: number) =>
       `⚠️ Quyidagilarga ulanib bo'lmadi (${max} ta ota-ona allaqachon ulangan):\n${list(items)}`,
   },

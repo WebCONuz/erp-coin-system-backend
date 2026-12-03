@@ -56,6 +56,8 @@ Ikki yo'l bor — qaysi biri qulay bo'lsa.
 
 > Havola **bir martalik** va **7 kun** amal qiladi. Ikkala ota-ona ulanmoqchi bo'lsa — har biriga alohida havola kerak.
 
+**Yangi farzand qo'shilsa:** markaz o'quvchiga sizning raqamingizni ota-ona telefoni sifatida yozsa va siz avval telefon orqali ulangan bo'lsangiz — farzand **avtomatik** ulanadi, bot "✅ Yangi farzand ulandi" deb yozadi. Havola orqali ulangan bo'lsangiz yoki farzand ko'rinmasa: `/start` → **📱 Raqamni ulashish** — shu raqamga yozilgan barcha farzandlar qo'shiladi.
+
 Bitta o'quvchiga ko'pi bilan **4 ta** ota-ona akkaunti ulanadi.
 
 ### 2. Qanday xabarlar keladi
@@ -105,7 +107,7 @@ Bilish foydali:
 
 ### 1. Ota-onalarni ulash
 
-**Telefon orqali (admin hech narsa qilmaydi):** o'quvchi kartasida **ota-ona telefoni** to'g'ri yozilgan bo'lsa, ota-ona botda raqamini ulashib o'zi ulanadi. Shuning uchun bu maydonni to'ldirib qo'ying.
+**Telefon orqali (admin hech narsa qilmaydi):** o'quvchi kartasida **ota-ona telefoni** to'g'ri yozilgan bo'lsa, ota-ona botda raqamini ulashib o'zi ulanadi. Shuning uchun bu maydonni to'ldirib qo'ying. Ota-ona shu raqam bilan botga avval ulangan bo'lsa (masalan, boshqa farzandi orqali), yangi o'quvchi unga **avtomatik** ulanadi.
 
 **Havola / QR orqali:**
 
@@ -215,6 +217,9 @@ O'qituvchi botdan foydalanmaydi, lekin uning ishi ota-onaga xabar bo'lib boradi:
 ---
 
 ## Ko'p so'raladigan savollar
+
+**Ikkinchi farzandim botda ko'rinmayapti.**
+Markazda uning ota-ona telefoni sizning raqamingiz bilan yozilganini tekshiring. Keyin botda `/start` → **📱 Raqamni ulashish**. Agar avval havola orqali ulangan bo'lsangiz, avtomatik ulanish ishlamaydi — raqamni bir marta ulashish kerak.
 
 **"Bu raqamga bog'langan o'quvchi topilmadi" chiqdi.**
 Markazda o'quvchining ota-ona telefoni boshqa raqam bilan yozilgan yoki umuman yozilmagan. Adminga murojaat qiling — u raqamni tuzatadi yoki havola beradi.

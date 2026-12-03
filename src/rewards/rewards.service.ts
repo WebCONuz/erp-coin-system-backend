@@ -15,12 +15,14 @@ import {
 } from 'src/generated/prisma/enums';
 import { Prisma } from 'src/generated/prisma/client';
 import { CoinTransactionsService } from 'src/coin-transaction/coin-transaction.service';
+import { NotificationsService } from 'src/notifications/notifications.service';
 
 @Injectable()
 export class RewardsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly coinTrx: CoinTransactionsService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   // Kategoriya shu tenantdagi, o'chirilmagan bo'lishi shart (boshqa tenant kategoriyasini biriktirib bo'lmaydi)
@@ -283,6 +285,18 @@ export class RewardsService {
           purchaseId: purchaseRecord.id,
           note: `"${reward.title}" sovg'asi sotib olindi. Xarid ID: ${purchaseRecord.id}`,
         },
+      });
+
+      // Tenant adminlariga xabar (Telegram) — shu tx'da navbatga
+      await this.notifications.enqueuePurchase(tx, {
+        tenantId,
+        purchaseId: purchaseRecord.id,
+      });
+      // Ota-onaga: farzandi sovg'a sotib oldi
+      await this.notifications.enqueuePurchaseStatus(tx, {
+        tenantId,
+        purchaseId: purchaseRecord.id,
+        studentId,
       });
 
       return {

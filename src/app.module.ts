@@ -26,6 +26,8 @@ import { AuditLogModule } from './audit-log/audit-log.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { AUTH_THROTTLER } from './auth/throttle/auth-throttle';
 import { HealthModule } from './health/health.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { TelegramModule } from './telegram/telegram.module';
 import { RequestContextInterceptor } from './common/interceptors/request-context.interceptor';
 import { validateEnv } from './config/env.validation';
 
@@ -77,6 +79,8 @@ import { validateEnv } from './config/env.validation';
     AuditLogModule,
     DashboardModule,
     HealthModule,
+    NotificationsModule,
+    TelegramModule,
   ],
   controllers: [],
   providers: [

@@ -26,6 +26,7 @@ import { EFFECTIVE_COIN_TX_WHERE } from 'src/coin-transaction/constants/effectiv
 import { AuditActionType, Prisma } from 'src/generated/prisma/client';
 import { AuditLogService } from 'src/audit-log/audit-log.service';
 import { AUDIT_ENTITY } from 'src/audit-log/utils/audit-entry';
+import { NotificationsService } from 'src/notifications/notifications.service';
 import { SessionCoinItem } from 'src/common/types';
 import {
   addDays,
@@ -131,6 +132,7 @@ export class SessionsService {
     private readonly prisma: PrismaService,
     private readonly coinTrxService: CoinTransactionsService,
     private readonly audit: AuditLogService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   // 0. SESSIYA TURLARI VA ULARNING TEKSHIRISH REJIMLARI (frontend formasi uchun)
@@ -1245,6 +1247,13 @@ export class SessionsService {
       }
 
       await this.markChecked(tx, sessionId);
+
+      // Ota-onalarga xabar (Telegram) — shu tx'da navbatga; matn yuborish paytida yasaladi
+      await this.notifications.enqueueSessionCheck(tx, {
+        tenantId,
+        sessionId,
+        studentIds: ordered.map((p) => p.studentId),
+      });
       return coinsSkippedFor;
     }, CHECK_TX_OPTIONS);
   }

@@ -174,3 +174,43 @@ export type AuditLog = Prisma.AuditLogModel;
  *
  */
 export type IdempotencyKey = Prisma.IdempotencyKeyModel;
+/**
+ * Model TelegramAccount
+ *
+ */
+export type TelegramAccount = Prisma.TelegramAccountModel;
+/**
+ * Model TelegramLink
+ *
+ */
+export type TelegramLink = Prisma.TelegramLinkModel;
+/**
+ * Model TelegramLinkToken
+ *
+ */
+export type TelegramLinkToken = Prisma.TelegramLinkTokenModel;
+/**
+ * Model TelegramLinkRequest
+ *
+ */
+export type TelegramLinkRequest = Prisma.TelegramLinkRequestModel;
+/**
+ * Model TelegramLinkPreference
+ *
+ */
+export type TelegramLinkPreference = Prisma.TelegramLinkPreferenceModel;
+/**
+ * Model TenantNotificationSetting
+ *
+ */
+export type TenantNotificationSetting = Prisma.TenantNotificationSettingModel;
+/**
+ * Model Notification
+ *
+ */
+export type Notification = Prisma.NotificationModel;
+/**
+ * Model NotificationDelivery
+ *
+ */
+export type NotificationDelivery = Prisma.NotificationDeliveryModel;

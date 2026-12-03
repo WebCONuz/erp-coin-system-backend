@@ -170,3 +170,61 @@ export const AuditActionType = {
 
 export type AuditActionType =
   (typeof AuditActionType)[keyof typeof AuditActionType];
+
+export const TelegramLinkKind = {
+  parent: 'parent',
+  admin: 'admin',
+} as const;
+
+export type TelegramLinkKind =
+  (typeof TelegramLinkKind)[keyof typeof TelegramLinkKind];
+
+export const TelegramLinkVia = {
+  invite: 'invite',
+  phone: 'phone',
+} as const;
+
+export type TelegramLinkVia =
+  (typeof TelegramLinkVia)[keyof typeof TelegramLinkVia];
+
+export const NotificationType = {
+  attendance_absent: 'attendance_absent',
+  attendance_late: 'attendance_late',
+  attendance_present: 'attendance_present',
+  homework_missed: 'homework_missed',
+  exam_result: 'exam_result',
+  purchase_new: 'purchase_new',
+  purchase_status: 'purchase_status',
+} as const;
+
+export type NotificationType =
+  (typeof NotificationType)[keyof typeof NotificationType];
+
+export const NotificationEvent = {
+  session_check: 'session_check',
+  purchase_new: 'purchase_new',
+  purchase_status: 'purchase_status',
+} as const;
+
+export type NotificationEvent =
+  (typeof NotificationEvent)[keyof typeof NotificationEvent];
+
+export const NotificationStatus = {
+  pending: 'pending',
+  dispatched: 'dispatched',
+  skipped: 'skipped',
+} as const;
+
+export type NotificationStatus =
+  (typeof NotificationStatus)[keyof typeof NotificationStatus];
+
+export const NotificationDeliveryStatus = {
+  pending: 'pending',
+  sending: 'sending',
+  sent: 'sent',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type NotificationDeliveryStatus =
+  (typeof NotificationDeliveryStatus)[keyof typeof NotificationDeliveryStatus];

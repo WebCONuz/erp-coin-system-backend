@@ -322,6 +322,7 @@ export type PurchaseWhereInput = {
     Prisma.UserWhereInput
   > | null;
   transactions?: Prisma.CoinTransactionListRelationFilter;
+  notifications?: Prisma.NotificationListRelationFilter;
 };
 
 export type PurchaseOrderByWithRelationInput = {
@@ -346,6 +347,7 @@ export type PurchaseOrderByWithRelationInput = {
   approvedBy?: Prisma.UserOrderByWithRelationInput;
   deliveredBy?: Prisma.UserOrderByWithRelationInput;
   transactions?: Prisma.CoinTransactionOrderByRelationAggregateInput;
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput;
 };
 
 export type PurchaseWhereUniqueInput = Prisma.AtLeast<
@@ -399,6 +401,7 @@ export type PurchaseWhereUniqueInput = Prisma.AtLeast<
       Prisma.UserWhereInput
     > | null;
     transactions?: Prisma.CoinTransactionListRelationFilter;
+    notifications?: Prisma.NotificationListRelationFilter;
   },
   'id'
 >;
@@ -487,6 +490,7 @@ export type PurchaseCreateInput = {
   approvedBy?: Prisma.UserCreateNestedOneWithoutPurchasesApprovedInput;
   deliveredBy?: Prisma.UserCreateNestedOneWithoutPurchasesDeliveredInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUncheckedCreateInput = {
@@ -506,6 +510,7 @@ export type PurchaseUncheckedCreateInput = {
   approvedById?: string | null;
   deliveredById?: string | null;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUpdateInput = {
@@ -538,6 +543,7 @@ export type PurchaseUpdateInput = {
   approvedBy?: Prisma.UserUpdateOneWithoutPurchasesApprovedNestedInput;
   deliveredBy?: Prisma.UserUpdateOneWithoutPurchasesDeliveredNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateInput = {
@@ -576,6 +582,7 @@ export type PurchaseUncheckedUpdateInput = {
     | string
     | null;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseCreateManyInput = {
@@ -1238,6 +1245,34 @@ export type EnumPurchaseStatusFieldUpdateOperationsInput = {
   set?: $Enums.PurchaseStatus;
 };
 
+export type PurchaseCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<
+    Prisma.PurchaseCreateWithoutNotificationsInput,
+    Prisma.PurchaseUncheckedCreateWithoutNotificationsInput
+  >;
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutNotificationsInput;
+  connect?: Prisma.PurchaseWhereUniqueInput;
+};
+
+export type PurchaseUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.PurchaseCreateWithoutNotificationsInput,
+    Prisma.PurchaseUncheckedCreateWithoutNotificationsInput
+  >;
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutNotificationsInput;
+  upsert?: Prisma.PurchaseUpsertWithoutNotificationsInput;
+  disconnect?: Prisma.PurchaseWhereInput | boolean;
+  delete?: Prisma.PurchaseWhereInput | boolean;
+  connect?: Prisma.PurchaseWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.PurchaseUpdateToOneWithWhereWithoutNotificationsInput,
+      Prisma.PurchaseUpdateWithoutNotificationsInput
+    >,
+    Prisma.PurchaseUncheckedUpdateWithoutNotificationsInput
+  >;
+};
+
 export type PurchaseCreateWithoutTenantInput = {
   id?: string;
   coinSpent: number;
@@ -1254,6 +1289,7 @@ export type PurchaseCreateWithoutTenantInput = {
   approvedBy?: Prisma.UserCreateNestedOneWithoutPurchasesApprovedInput;
   deliveredBy?: Prisma.UserCreateNestedOneWithoutPurchasesDeliveredInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUncheckedCreateWithoutTenantInput = {
@@ -1272,6 +1308,7 @@ export type PurchaseUncheckedCreateWithoutTenantInput = {
   approvedById?: string | null;
   deliveredById?: string | null;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseCreateOrConnectWithoutTenantInput = {
@@ -1358,6 +1395,7 @@ export type PurchaseCreateWithoutStudentInput = {
   approvedBy?: Prisma.UserCreateNestedOneWithoutPurchasesApprovedInput;
   deliveredBy?: Prisma.UserCreateNestedOneWithoutPurchasesDeliveredInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUncheckedCreateWithoutStudentInput = {
@@ -1376,6 +1414,7 @@ export type PurchaseUncheckedCreateWithoutStudentInput = {
   approvedById?: string | null;
   deliveredById?: string | null;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseCreateOrConnectWithoutStudentInput = {
@@ -1409,6 +1448,7 @@ export type PurchaseCreateWithoutApprovedByInput = {
   reward: Prisma.RewardCreateNestedOneWithoutPurchasesInput;
   deliveredBy?: Prisma.UserCreateNestedOneWithoutPurchasesDeliveredInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUncheckedCreateWithoutApprovedByInput = {
@@ -1427,6 +1467,7 @@ export type PurchaseUncheckedCreateWithoutApprovedByInput = {
   tenantId: string;
   deliveredById?: string | null;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseCreateOrConnectWithoutApprovedByInput = {
@@ -1460,6 +1501,7 @@ export type PurchaseCreateWithoutDeliveredByInput = {
   reward: Prisma.RewardCreateNestedOneWithoutPurchasesInput;
   approvedBy?: Prisma.UserCreateNestedOneWithoutPurchasesApprovedInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUncheckedCreateWithoutDeliveredByInput = {
@@ -1478,6 +1520,7 @@ export type PurchaseUncheckedCreateWithoutDeliveredByInput = {
   tenantId: string;
   approvedById?: string | null;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseCreateOrConnectWithoutDeliveredByInput = {
@@ -1595,6 +1638,7 @@ export type PurchaseCreateWithoutTransactionsInput = {
   reward: Prisma.RewardCreateNestedOneWithoutPurchasesInput;
   approvedBy?: Prisma.UserCreateNestedOneWithoutPurchasesApprovedInput;
   deliveredBy?: Prisma.UserCreateNestedOneWithoutPurchasesDeliveredInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUncheckedCreateWithoutTransactionsInput = {
@@ -1613,6 +1657,7 @@ export type PurchaseUncheckedCreateWithoutTransactionsInput = {
   tenantId: string;
   approvedById?: string | null;
   deliveredById?: string | null;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseCreateOrConnectWithoutTransactionsInput = {
@@ -1672,6 +1717,7 @@ export type PurchaseUpdateWithoutTransactionsInput = {
   reward?: Prisma.RewardUpdateOneRequiredWithoutPurchasesNestedInput;
   approvedBy?: Prisma.UserUpdateOneWithoutPurchasesApprovedNestedInput;
   deliveredBy?: Prisma.UserUpdateOneWithoutPurchasesDeliveredNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateWithoutTransactionsInput = {
@@ -1709,6 +1755,7 @@ export type PurchaseUncheckedUpdateWithoutTransactionsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseCreateWithoutRewardInput = {
@@ -1727,6 +1774,7 @@ export type PurchaseCreateWithoutRewardInput = {
   approvedBy?: Prisma.UserCreateNestedOneWithoutPurchasesApprovedInput;
   deliveredBy?: Prisma.UserCreateNestedOneWithoutPurchasesDeliveredInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseUncheckedCreateWithoutRewardInput = {
@@ -1745,6 +1793,7 @@ export type PurchaseUncheckedCreateWithoutRewardInput = {
   approvedById?: string | null;
   deliveredById?: string | null;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutPurchaseInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPurchaseInput;
 };
 
 export type PurchaseCreateOrConnectWithoutRewardInput = {
@@ -1788,6 +1837,142 @@ export type PurchaseUpdateManyWithWhereWithoutRewardInput = {
     Prisma.PurchaseUpdateManyMutationInput,
     Prisma.PurchaseUncheckedUpdateManyWithoutRewardInput
   >;
+};
+
+export type PurchaseCreateWithoutNotificationsInput = {
+  id?: string;
+  coinSpent: number;
+  status?: $Enums.PurchaseStatus;
+  deliveryNote?: string | null;
+  stockReserved?: boolean;
+  isDeleted?: boolean;
+  purchasedAt?: Date | string;
+  deliveredAt?: Date | string | null;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutPurchasesInput;
+  student: Prisma.UserCreateNestedOneWithoutPurchasesInput;
+  reward: Prisma.RewardCreateNestedOneWithoutPurchasesInput;
+  approvedBy?: Prisma.UserCreateNestedOneWithoutPurchasesApprovedInput;
+  deliveredBy?: Prisma.UserCreateNestedOneWithoutPurchasesDeliveredInput;
+  transactions?: Prisma.CoinTransactionCreateNestedManyWithoutPurchaseInput;
+};
+
+export type PurchaseUncheckedCreateWithoutNotificationsInput = {
+  id?: string;
+  coinSpent: number;
+  status?: $Enums.PurchaseStatus;
+  deliveryNote?: string | null;
+  stockReserved?: boolean;
+  isDeleted?: boolean;
+  purchasedAt?: Date | string;
+  deliveredAt?: Date | string | null;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  studentId: string;
+  rewardId: string;
+  tenantId: string;
+  approvedById?: string | null;
+  deliveredById?: string | null;
+  transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutPurchaseInput;
+};
+
+export type PurchaseCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.PurchaseWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.PurchaseCreateWithoutNotificationsInput,
+    Prisma.PurchaseUncheckedCreateWithoutNotificationsInput
+  >;
+};
+
+export type PurchaseUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<
+    Prisma.PurchaseUpdateWithoutNotificationsInput,
+    Prisma.PurchaseUncheckedUpdateWithoutNotificationsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.PurchaseCreateWithoutNotificationsInput,
+    Prisma.PurchaseUncheckedCreateWithoutNotificationsInput
+  >;
+  where?: Prisma.PurchaseWhereInput;
+};
+
+export type PurchaseUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.PurchaseWhereInput;
+  data: Prisma.XOR<
+    Prisma.PurchaseUpdateWithoutNotificationsInput,
+    Prisma.PurchaseUncheckedUpdateWithoutNotificationsInput
+  >;
+};
+
+export type PurchaseUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  coinSpent?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumPurchaseStatusFieldUpdateOperationsInput
+    | $Enums.PurchaseStatus;
+  deliveryNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  stockReserved?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  purchasedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deliveredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutPurchasesNestedInput;
+  student?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput;
+  reward?: Prisma.RewardUpdateOneRequiredWithoutPurchasesNestedInput;
+  approvedBy?: Prisma.UserUpdateOneWithoutPurchasesApprovedNestedInput;
+  deliveredBy?: Prisma.UserUpdateOneWithoutPurchasesDeliveredNestedInput;
+  transactions?: Prisma.CoinTransactionUpdateManyWithoutPurchaseNestedInput;
+};
+
+export type PurchaseUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  coinSpent?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumPurchaseStatusFieldUpdateOperationsInput
+    | $Enums.PurchaseStatus;
+  deliveryNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  stockReserved?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  purchasedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deliveredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string;
+  rewardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  approvedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deliveredById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseCreateManyTenantInput = {
@@ -1836,6 +2021,7 @@ export type PurchaseUpdateWithoutTenantInput = {
   approvedBy?: Prisma.UserUpdateOneWithoutPurchasesApprovedNestedInput;
   deliveredBy?: Prisma.UserUpdateOneWithoutPurchasesDeliveredNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateWithoutTenantInput = {
@@ -1873,6 +2059,7 @@ export type PurchaseUncheckedUpdateWithoutTenantInput = {
     | string
     | null;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateManyWithoutTenantInput = {
@@ -1991,6 +2178,7 @@ export type PurchaseUpdateWithoutStudentInput = {
   approvedBy?: Prisma.UserUpdateOneWithoutPurchasesApprovedNestedInput;
   deliveredBy?: Prisma.UserUpdateOneWithoutPurchasesDeliveredNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateWithoutStudentInput = {
@@ -2028,6 +2216,7 @@ export type PurchaseUncheckedUpdateWithoutStudentInput = {
     | string
     | null;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateManyWithoutStudentInput = {
@@ -2095,6 +2284,7 @@ export type PurchaseUpdateWithoutApprovedByInput = {
   reward?: Prisma.RewardUpdateOneRequiredWithoutPurchasesNestedInput;
   deliveredBy?: Prisma.UserUpdateOneWithoutPurchasesDeliveredNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateWithoutApprovedByInput = {
@@ -2129,6 +2319,7 @@ export type PurchaseUncheckedUpdateWithoutApprovedByInput = {
     | string
     | null;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateManyWithoutApprovedByInput = {
@@ -2193,6 +2384,7 @@ export type PurchaseUpdateWithoutDeliveredByInput = {
   reward?: Prisma.RewardUpdateOneRequiredWithoutPurchasesNestedInput;
   approvedBy?: Prisma.UserUpdateOneWithoutPurchasesApprovedNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateWithoutDeliveredByInput = {
@@ -2227,6 +2419,7 @@ export type PurchaseUncheckedUpdateWithoutDeliveredByInput = {
     | string
     | null;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateManyWithoutDeliveredByInput = {
@@ -2308,6 +2501,7 @@ export type PurchaseUpdateWithoutRewardInput = {
   approvedBy?: Prisma.UserUpdateOneWithoutPurchasesApprovedNestedInput;
   deliveredBy?: Prisma.UserUpdateOneWithoutPurchasesDeliveredNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateWithoutRewardInput = {
@@ -2345,6 +2539,7 @@ export type PurchaseUncheckedUpdateWithoutRewardInput = {
     | string
     | null;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutPurchaseNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPurchaseNestedInput;
 };
 
 export type PurchaseUncheckedUpdateManyWithoutRewardInput = {
@@ -2389,6 +2584,7 @@ export type PurchaseUncheckedUpdateManyWithoutRewardInput = {
 
 export type PurchaseCountOutputType = {
   transactions: number;
+  notifications: number;
 };
 
 export type PurchaseCountOutputTypeSelect<
@@ -2396,6 +2592,7 @@ export type PurchaseCountOutputTypeSelect<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   transactions?: boolean | PurchaseCountOutputTypeCountTransactionsArgs;
+  notifications?: boolean | PurchaseCountOutputTypeCountNotificationsArgs;
 };
 
 /**
@@ -2419,6 +2616,16 @@ export type PurchaseCountOutputTypeCountTransactionsArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.CoinTransactionWhereInput;
+};
+
+/**
+ * PurchaseCountOutputType without action
+ */
+export type PurchaseCountOutputTypeCountNotificationsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.NotificationWhereInput;
 };
 
 export type PurchaseSelect<
@@ -2447,6 +2654,7 @@ export type PurchaseSelect<
     approvedBy?: boolean | Prisma.Purchase$approvedByArgs<ExtArgs>;
     deliveredBy?: boolean | Prisma.Purchase$deliveredByArgs<ExtArgs>;
     transactions?: boolean | Prisma.Purchase$transactionsArgs<ExtArgs>;
+    notifications?: boolean | Prisma.Purchase$notificationsArgs<ExtArgs>;
     _count?: boolean | Prisma.PurchaseCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['purchase']
@@ -2559,6 +2767,7 @@ export type PurchaseInclude<
   approvedBy?: boolean | Prisma.Purchase$approvedByArgs<ExtArgs>;
   deliveredBy?: boolean | Prisma.Purchase$deliveredByArgs<ExtArgs>;
   transactions?: boolean | Prisma.Purchase$transactionsArgs<ExtArgs>;
+  notifications?: boolean | Prisma.Purchase$notificationsArgs<ExtArgs>;
   _count?: boolean | Prisma.PurchaseCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type PurchaseIncludeCreateManyAndReturn<
@@ -2594,6 +2803,7 @@ export type $PurchasePayload<
     approvedBy: Prisma.$UserPayload<ExtArgs> | null;
     deliveredBy: Prisma.$UserPayload<ExtArgs> | null;
     transactions: Prisma.$CoinTransactionPayload<ExtArgs>[];
+    notifications: Prisma.$NotificationPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -3241,6 +3451,17 @@ export interface Prisma__PurchaseClient<
       >
     | Null
   >;
+  notifications<T extends Prisma.Purchase$notificationsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Purchase$notificationsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$NotificationPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3836,6 +4057,37 @@ export type Purchase$transactionsArgs<
   distinct?:
     | Prisma.CoinTransactionScalarFieldEnum
     | Prisma.CoinTransactionScalarFieldEnum[];
+};
+
+/**
+ * Purchase.notifications
+ */
+export type Purchase$notificationsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null;
+  where?: Prisma.NotificationWhereInput;
+  orderBy?:
+    | Prisma.NotificationOrderByWithRelationInput
+    | Prisma.NotificationOrderByWithRelationInput[];
+  cursor?: Prisma.NotificationWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.NotificationScalarFieldEnum
+    | Prisma.NotificationScalarFieldEnum[];
 };
 
 /**

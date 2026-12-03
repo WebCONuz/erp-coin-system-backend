@@ -969,6 +969,284 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>;
 };
 
+export type BigIntFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  in?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  notIn?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBigIntFilter<$PrismaModel> | bigint | number;
+};
+
+export type BigIntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  in?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  notIn?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBigIntWithAggregatesFilter<$PrismaModel> | bigint | number;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _sum?: Prisma.NestedBigIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedBigIntFilter<$PrismaModel>;
+  _max?: Prisma.NestedBigIntFilter<$PrismaModel>;
+};
+
+export type EnumTelegramLinkKindFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.TelegramLinkKind
+    | Prisma.EnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkKindFilter<$PrismaModel>
+    | $Enums.TelegramLinkKind;
+};
+
+export type EnumTelegramLinkViaFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.TelegramLinkVia
+    | Prisma.EnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkViaFilter<$PrismaModel>
+    | $Enums.TelegramLinkVia;
+};
+
+export type EnumTelegramLinkKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.TelegramLinkKind
+    | Prisma.EnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkKindWithAggregatesFilter<$PrismaModel>
+    | $Enums.TelegramLinkKind;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumTelegramLinkKindFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumTelegramLinkKindFilter<$PrismaModel>;
+};
+
+export type EnumTelegramLinkViaWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.TelegramLinkVia
+    | Prisma.EnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkViaWithAggregatesFilter<$PrismaModel>
+    | $Enums.TelegramLinkVia;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumTelegramLinkViaFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumTelegramLinkViaFilter<$PrismaModel>;
+};
+
+export type EnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationType
+    | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+    | $Enums.NotificationType;
+};
+
+export type EnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationType
+    | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationType;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>;
+};
+
+export type EnumNotificationEventFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationEvent
+    | Prisma.EnumNotificationEventFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationEventFilter<$PrismaModel>
+    | $Enums.NotificationEvent;
+};
+
+export type EnumNotificationStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationStatus
+    | Prisma.EnumNotificationStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationStatusFilter<$PrismaModel>
+    | $Enums.NotificationStatus;
+};
+
+export type EnumNotificationEventWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationEvent
+    | Prisma.EnumNotificationEventFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationEventWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationEvent;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationEventFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationEventFilter<$PrismaModel>;
+};
+
+export type EnumNotificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationStatus
+    | Prisma.EnumNotificationStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationStatusFilter<$PrismaModel>;
+};
+
+export type EnumNotificationDeliveryStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationDeliveryStatus
+    | Prisma.EnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationDeliveryStatusFilter<$PrismaModel>
+    | $Enums.NotificationDeliveryStatus;
+};
+
+export type BigIntNullableFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel> | null;
+  in?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedBigIntNullableFilter<$PrismaModel>
+    | bigint
+    | number
+    | null;
+};
+
+export type EnumNotificationDeliveryStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.NotificationDeliveryStatus
+    | Prisma.EnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationDeliveryStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationDeliveryStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationDeliveryStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationDeliveryStatusFilter<$PrismaModel>;
+};
+
+export type BigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel> | null;
+  in?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedBigIntNullableWithAggregatesFilter<$PrismaModel>
+    | bigint
+    | number
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>;
+  _sum?: Prisma.NestedBigIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedBigIntNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedBigIntNullableFilter<$PrismaModel>;
+};
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>;
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>;
@@ -1891,4 +2169,292 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
     | runtime.InputJsonValue
     | Prisma.JsonFieldRefInput<$PrismaModel>
     | Prisma.JsonNullValueFilter;
+};
+
+export type NestedBigIntFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  in?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  notIn?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBigIntFilter<$PrismaModel> | bigint | number;
+};
+
+export type NestedBigIntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  in?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  notIn?: bigint[] | number[] | Prisma.ListBigIntFieldRefInput<$PrismaModel>;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBigIntWithAggregatesFilter<$PrismaModel> | bigint | number;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _sum?: Prisma.NestedBigIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedBigIntFilter<$PrismaModel>;
+  _max?: Prisma.NestedBigIntFilter<$PrismaModel>;
+};
+
+export type NestedEnumTelegramLinkKindFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.TelegramLinkKind
+    | Prisma.EnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkKindFilter<$PrismaModel>
+    | $Enums.TelegramLinkKind;
+};
+
+export type NestedEnumTelegramLinkViaFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.TelegramLinkVia
+    | Prisma.EnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkViaFilter<$PrismaModel>
+    | $Enums.TelegramLinkVia;
+};
+
+export type NestedEnumTelegramLinkKindWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.TelegramLinkKind
+    | Prisma.EnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkKind[]
+    | Prisma.ListEnumTelegramLinkKindFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkKindWithAggregatesFilter<$PrismaModel>
+    | $Enums.TelegramLinkKind;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumTelegramLinkKindFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumTelegramLinkKindFilter<$PrismaModel>;
+};
+
+export type NestedEnumTelegramLinkViaWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.TelegramLinkVia
+    | Prisma.EnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TelegramLinkVia[]
+    | Prisma.ListEnumTelegramLinkViaFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTelegramLinkViaWithAggregatesFilter<$PrismaModel>
+    | $Enums.TelegramLinkVia;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumTelegramLinkViaFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumTelegramLinkViaFilter<$PrismaModel>;
+};
+
+export type NestedEnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationType
+    | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+    | $Enums.NotificationType;
+};
+
+export type NestedEnumNotificationTypeWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.NotificationType
+    | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationType[]
+    | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationType;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>;
+};
+
+export type NestedEnumNotificationEventFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationEvent
+    | Prisma.EnumNotificationEventFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationEventFilter<$PrismaModel>
+    | $Enums.NotificationEvent;
+};
+
+export type NestedEnumNotificationStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationStatus
+    | Prisma.EnumNotificationStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationStatusFilter<$PrismaModel>
+    | $Enums.NotificationStatus;
+};
+
+export type NestedEnumNotificationEventWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.NotificationEvent
+    | Prisma.EnumNotificationEventFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationEvent[]
+    | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationEventWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationEvent;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationEventFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationEventFilter<$PrismaModel>;
+};
+
+export type NestedEnumNotificationStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.NotificationStatus
+    | Prisma.EnumNotificationStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationStatus[]
+    | Prisma.ListEnumNotificationStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumNotificationDeliveryStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NotificationDeliveryStatus
+    | Prisma.EnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationDeliveryStatusFilter<$PrismaModel>
+    | $Enums.NotificationDeliveryStatus;
+};
+
+export type NestedBigIntNullableFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel> | null;
+  in?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedBigIntNullableFilter<$PrismaModel>
+    | bigint
+    | number
+    | null;
+};
+
+export type NestedEnumNotificationDeliveryStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.NotificationDeliveryStatus
+    | Prisma.EnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NotificationDeliveryStatus[]
+    | Prisma.ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNotificationDeliveryStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.NotificationDeliveryStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNotificationDeliveryStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNotificationDeliveryStatusFilter<$PrismaModel>;
+};
+
+export type NestedBigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel> | null;
+  in?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | bigint[]
+    | number[]
+    | Prisma.ListBigIntFieldRefInput<$PrismaModel>
+    | null;
+  lt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  lte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gt?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  gte?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedBigIntNullableWithAggregatesFilter<$PrismaModel>
+    | bigint
+    | number
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>;
+  _sum?: Prisma.NestedBigIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedBigIntNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedBigIntNullableFilter<$PrismaModel>;
 };

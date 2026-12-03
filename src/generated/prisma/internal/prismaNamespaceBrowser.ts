@@ -80,6 +80,14 @@ export const ModelName = {
   EmailLog: 'EmailLog',
   AuditLog: 'AuditLog',
   IdempotencyKey: 'IdempotencyKey',
+  TelegramAccount: 'TelegramAccount',
+  TelegramLink: 'TelegramLink',
+  TelegramLinkToken: 'TelegramLinkToken',
+  TelegramLinkRequest: 'TelegramLinkRequest',
+  TelegramLinkPreference: 'TelegramLinkPreference',
+  TenantNotificationSetting: 'TenantNotificationSetting',
+  Notification: 'Notification',
+  NotificationDelivery: 'NotificationDelivery',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -588,6 +596,130 @@ export const IdempotencyKeyScalarFieldEnum = {
 
 export type IdempotencyKeyScalarFieldEnum =
   (typeof IdempotencyKeyScalarFieldEnum)[keyof typeof IdempotencyKeyScalarFieldEnum];
+
+export const TelegramAccountScalarFieldEnum = {
+  id: 'id',
+  telegramId: 'telegramId',
+  username: 'username',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  languageCode: 'languageCode',
+  isBlocked: 'isBlocked',
+  blockedAt: 'blockedAt',
+  lastSeenAt: 'lastSeenAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TelegramAccountScalarFieldEnum =
+  (typeof TelegramAccountScalarFieldEnum)[keyof typeof TelegramAccountScalarFieldEnum];
+
+export const TelegramLinkScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  linkedVia: 'linkedVia',
+  phone: 'phone',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  accountId: 'accountId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+} as const;
+
+export type TelegramLinkScalarFieldEnum =
+  (typeof TelegramLinkScalarFieldEnum)[keyof typeof TelegramLinkScalarFieldEnum];
+
+export const TelegramLinkTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  kind: 'kind',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  createdById: 'createdById',
+} as const;
+
+export type TelegramLinkTokenScalarFieldEnum =
+  (typeof TelegramLinkTokenScalarFieldEnum)[keyof typeof TelegramLinkTokenScalarFieldEnum];
+
+export const TelegramLinkRequestScalarFieldEnum = {
+  id: 'id',
+  phone: 'phone',
+  expiresAt: 'expiresAt',
+  confirmedAt: 'confirmedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  accountId: 'accountId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+} as const;
+
+export type TelegramLinkRequestScalarFieldEnum =
+  (typeof TelegramLinkRequestScalarFieldEnum)[keyof typeof TelegramLinkRequestScalarFieldEnum];
+
+export const TelegramLinkPreferenceScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  enabled: 'enabled',
+  linkId: 'linkId',
+} as const;
+
+export type TelegramLinkPreferenceScalarFieldEnum =
+  (typeof TelegramLinkPreferenceScalarFieldEnum)[keyof typeof TelegramLinkPreferenceScalarFieldEnum];
+
+export const TenantNotificationSettingScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  enabled: 'enabled',
+  updatedAt: 'updatedAt',
+  tenantId: 'tenantId',
+  updatedById: 'updatedById',
+} as const;
+
+export type TenantNotificationSettingScalarFieldEnum =
+  (typeof TenantNotificationSettingScalarFieldEnum)[keyof typeof TenantNotificationSettingScalarFieldEnum];
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  event: 'event',
+  dedupeKey: 'dedupeKey',
+  status: 'status',
+  sendAfter: 'sendAfter',
+  lastState: 'lastState',
+  notifiedAt: 'notifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  sessionId: 'sessionId',
+  purchaseId: 'purchaseId',
+} as const;
+
+export type NotificationScalarFieldEnum =
+  (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum];
+
+export const NotificationDeliveryScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  text: 'text',
+  replyMarkup: 'replyMarkup',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lockedUntil: 'lockedUntil',
+  telegramMessageId: 'telegramMessageId',
+  lastError: 'lastError',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt',
+  notificationId: 'notificationId',
+  accountId: 'accountId',
+} as const;
+
+export type NotificationDeliveryScalarFieldEnum =
+  (typeof NotificationDeliveryScalarFieldEnum)[keyof typeof NotificationDeliveryScalarFieldEnum];
 
 export const SortOrder = {
   asc: 'asc',

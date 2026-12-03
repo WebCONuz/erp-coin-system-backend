@@ -13,6 +13,9 @@ export const AUDIT_ENTITY = {
   tenant: 'Tenant',
   smsLog: 'SmsLog',
   emailLog: 'EmailLog',
+  // Telegram bot: ota-ona/admin ulanishi va bir martalik ulash havolasi
+  telegramLink: 'TelegramLink',
+  telegramLinkToken: 'TelegramLinkToken',
 } as const;
 
 export type AuditEntityType = (typeof AUDIT_ENTITY)[keyof typeof AUDIT_ENTITY];

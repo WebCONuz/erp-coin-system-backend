@@ -40,13 +40,8 @@ export class UpdateOwnProfileDto {
   })
   phone?: string;
 
-  @ApiPropertyOptional({ example: '+998901234567' })
-  @IsOptional()
-  @IsString()
-  @Matches(/^\+998[0-9]{9}$/, {
-    message: 'Telefon raqam formati: +998XXXXXXXXX',
-  })
-  parentPhone?: string;
+  // parentPhone bu yerda yo'q: unga Telegram bot ota-onani telefon orqali bog'laydi, shuning
+  // uchun uni faqat admin (PATCH /users/:id) o'zgartiradi — o'quvchi o'z raqamini qo'ya olmaydi
 
   @ApiPropertyOptional({ example: 'ali@gmail.com' })
   @IsOptional()

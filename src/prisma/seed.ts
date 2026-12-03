@@ -11,6 +11,8 @@ dotenv.config();
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
+  // PrismaService bilan bir xil: sessiya UTC'da (aks holda vaqtlar server timezone'iga siljiydi)
+  options: '-c TimeZone=UTC',
 });
 
 const prisma = new PrismaClient({ adapter });

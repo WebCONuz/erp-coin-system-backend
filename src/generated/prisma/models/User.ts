@@ -360,6 +360,12 @@ export type UserWhereInput = {
   auditLogsCreatedBy?: Prisma.AuditLogListRelationFilter;
   holidaysCreated?: Prisma.HolidayListRelationFilter;
   substituteExceptions?: Prisma.ScheduleExceptionListRelationFilter;
+  telegramLinks?: Prisma.TelegramLinkListRelationFilter;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenListRelationFilter;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestListRelationFilter;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenListRelationFilter;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingListRelationFilter;
+  notifications?: Prisma.NotificationListRelationFilter;
 };
 
 export type UserOrderByWithRelationInput = {
@@ -421,6 +427,12 @@ export type UserOrderByWithRelationInput = {
   auditLogsCreatedBy?: Prisma.AuditLogOrderByRelationAggregateInput;
   holidaysCreated?: Prisma.HolidayOrderByRelationAggregateInput;
   substituteExceptions?: Prisma.ScheduleExceptionOrderByRelationAggregateInput;
+  telegramLinks?: Prisma.TelegramLinkOrderByRelationAggregateInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenOrderByRelationAggregateInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestOrderByRelationAggregateInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenOrderByRelationAggregateInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingOrderByRelationAggregateInput;
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput;
 };
 
 export type UserWhereUniqueInput = Prisma.AtLeast<
@@ -503,6 +515,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     auditLogsCreatedBy?: Prisma.AuditLogListRelationFilter;
     holidaysCreated?: Prisma.HolidayListRelationFilter;
     substituteExceptions?: Prisma.ScheduleExceptionListRelationFilter;
+    telegramLinks?: Prisma.TelegramLinkListRelationFilter;
+    telegramLinkTokens?: Prisma.TelegramLinkTokenListRelationFilter;
+    telegramLinkRequests?: Prisma.TelegramLinkRequestListRelationFilter;
+    telegramTokensCreated?: Prisma.TelegramLinkTokenListRelationFilter;
+    notificationSettingsUpdated?: Prisma.TenantNotificationSettingListRelationFilter;
+    notifications?: Prisma.NotificationListRelationFilter;
   },
   'id' | 'username' | 'tenantId_phone'
 >;
@@ -639,6 +657,12 @@ export type UserCreateInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateInput = {
@@ -696,6 +720,12 @@ export type UserUncheckedCreateInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUpdateInput = {
@@ -768,6 +798,12 @@ export type UserUpdateInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateInput = {
@@ -843,6 +879,12 @@ export type UserUncheckedUpdateInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateManyInput = {
@@ -2285,6 +2327,166 @@ export type UserUpdateOneRequiredWithoutIdempotencyKeysNestedInput = {
   >;
 };
 
+export type UserCreateNestedOneWithoutTelegramLinksInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinksInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinksInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramLinksInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutTelegramLinksNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinksInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinksInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramLinksInput;
+  upsert?: Prisma.UserUpsertWithoutTelegramLinksInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutTelegramLinksInput,
+      Prisma.UserUpdateWithoutTelegramLinksInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinksInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutTelegramLinkTokensInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkTokensInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramLinkTokensInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserCreateNestedOneWithoutTelegramTokensCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramTokensCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTelegramTokensCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramTokensCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutTelegramLinkTokensNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkTokensInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramLinkTokensInput;
+  upsert?: Prisma.UserUpsertWithoutTelegramLinkTokensInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutTelegramLinkTokensInput,
+      Prisma.UserUpdateWithoutTelegramLinkTokensInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinkTokensInput
+  >;
+};
+
+export type UserUpdateOneRequiredWithoutTelegramTokensCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramTokensCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTelegramTokensCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramTokensCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutTelegramTokensCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutTelegramTokensCreatedInput,
+      Prisma.UserUpdateWithoutTelegramTokensCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutTelegramTokensCreatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutTelegramLinkRequestsInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkRequestsInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkRequestsInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramLinkRequestsInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutTelegramLinkRequestsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkRequestsInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkRequestsInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramLinkRequestsInput;
+  upsert?: Prisma.UserUpsertWithoutTelegramLinkRequestsInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutTelegramLinkRequestsInput,
+      Prisma.UserUpdateWithoutTelegramLinkRequestsInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinkRequestsInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutNotificationSettingsUpdatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationSettingsUpdatedInput,
+    Prisma.UserUncheckedCreateWithoutNotificationSettingsUpdatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationSettingsUpdatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutNotificationSettingsUpdatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationSettingsUpdatedInput,
+    Prisma.UserUncheckedCreateWithoutNotificationSettingsUpdatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationSettingsUpdatedInput;
+  upsert?: Prisma.UserUpsertWithoutNotificationSettingsUpdatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutNotificationSettingsUpdatedInput,
+      Prisma.UserUpdateWithoutNotificationSettingsUpdatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutNotificationSettingsUpdatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationsInput,
+    Prisma.UserUncheckedCreateWithoutNotificationsInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationsInput,
+    Prisma.UserUncheckedCreateWithoutNotificationsInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput;
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput,
+      Prisma.UserUpdateWithoutNotificationsInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutNotificationsInput
+  >;
+};
+
 export type UserCreateWithoutTenantInput = {
   id?: string;
   username: string;
@@ -2339,6 +2541,12 @@ export type UserCreateWithoutTenantInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutTenantInput = {
@@ -2395,6 +2603,12 @@ export type UserUncheckedCreateWithoutTenantInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutTenantInput = {
@@ -2522,6 +2736,12 @@ export type UserCreateWithoutRoleInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -2578,6 +2798,12 @@ export type UserUncheckedCreateWithoutRoleInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -2675,6 +2901,12 @@ export type UserCreateWithoutCreatedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCreatedUsersInput = {
@@ -2731,6 +2963,12 @@ export type UserUncheckedCreateWithoutCreatedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCreatedUsersInput = {
@@ -2795,6 +3033,12 @@ export type UserCreateWithoutCreatedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCreatedByInput = {
@@ -2851,6 +3095,12 @@ export type UserUncheckedCreateWithoutCreatedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCreatedByInput = {
@@ -2922,6 +3172,12 @@ export type UserCreateWithoutArchivedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutArchivedUsersInput = {
@@ -2978,6 +3234,12 @@ export type UserUncheckedCreateWithoutArchivedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutArchivedUsersInput = {
@@ -3042,6 +3304,12 @@ export type UserCreateWithoutArchivedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutArchivedByInput = {
@@ -3098,6 +3366,12 @@ export type UserUncheckedCreateWithoutArchivedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutArchivedByInput = {
@@ -3204,6 +3478,12 @@ export type UserUpdateWithoutCreatedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCreatedUsersInput = {
@@ -3278,6 +3558,12 @@ export type UserUncheckedUpdateWithoutCreatedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithWhereUniqueWithoutCreatedByInput = {
@@ -3397,6 +3683,12 @@ export type UserUpdateWithoutArchivedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutArchivedUsersInput = {
@@ -3471,6 +3763,12 @@ export type UserUncheckedUpdateWithoutArchivedUsersInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithWhereUniqueWithoutArchivedByInput = {
@@ -3555,6 +3853,12 @@ export type UserCreateWithoutRefreshSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutRefreshSessionsInput = {
@@ -3611,6 +3915,12 @@ export type UserUncheckedCreateWithoutRefreshSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutRefreshSessionsInput = {
@@ -3710,6 +4020,12 @@ export type UserUpdateWithoutRefreshSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRefreshSessionsInput = {
@@ -3784,6 +4100,12 @@ export type UserUncheckedUpdateWithoutRefreshSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutWalletInput = {
@@ -3840,6 +4162,12 @@ export type UserCreateWithoutWalletInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutWalletInput = {
@@ -3896,6 +4224,12 @@ export type UserUncheckedCreateWithoutWalletInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutWalletInput = {
@@ -3995,6 +4329,12 @@ export type UserUpdateWithoutWalletInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutWalletInput = {
@@ -4069,6 +4409,12 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutCreatedCoursesInput = {
@@ -4125,6 +4471,12 @@ export type UserCreateWithoutCreatedCoursesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCreatedCoursesInput = {
@@ -4181,6 +4533,12 @@ export type UserUncheckedCreateWithoutCreatedCoursesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCreatedCoursesInput = {
@@ -4280,6 +4638,12 @@ export type UserUpdateWithoutCreatedCoursesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCreatedCoursesInput = {
@@ -4354,6 +4718,12 @@ export type UserUncheckedUpdateWithoutCreatedCoursesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutCreatedSubjectsInput = {
@@ -4410,6 +4780,12 @@ export type UserCreateWithoutCreatedSubjectsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCreatedSubjectsInput = {
@@ -4466,6 +4842,12 @@ export type UserUncheckedCreateWithoutCreatedSubjectsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCreatedSubjectsInput = {
@@ -4565,6 +4947,12 @@ export type UserUpdateWithoutCreatedSubjectsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCreatedSubjectsInput = {
@@ -4639,6 +5027,12 @@ export type UserUncheckedUpdateWithoutCreatedSubjectsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutTaughtGroupsInput = {
@@ -4695,6 +5089,12 @@ export type UserCreateWithoutTaughtGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutTaughtGroupsInput = {
@@ -4751,6 +5151,12 @@ export type UserUncheckedCreateWithoutTaughtGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutTaughtGroupsInput = {
@@ -4815,6 +5221,12 @@ export type UserCreateWithoutCreatedGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCreatedGroupsInput = {
@@ -4871,6 +5283,12 @@ export type UserUncheckedCreateWithoutCreatedGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCreatedGroupsInput = {
@@ -4970,6 +5388,12 @@ export type UserUpdateWithoutTaughtGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutTaughtGroupsInput = {
@@ -5044,6 +5468,12 @@ export type UserUncheckedUpdateWithoutTaughtGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutCreatedGroupsInput = {
@@ -5135,6 +5565,12 @@ export type UserUpdateWithoutCreatedGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCreatedGroupsInput = {
@@ -5209,6 +5645,12 @@ export type UserUncheckedUpdateWithoutCreatedGroupsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutGroupMembershipsInput = {
@@ -5265,6 +5707,12 @@ export type UserCreateWithoutGroupMembershipsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutGroupMembershipsInput = {
@@ -5321,6 +5769,12 @@ export type UserUncheckedCreateWithoutGroupMembershipsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutGroupMembershipsInput = {
@@ -5385,6 +5839,12 @@ export type UserCreateWithoutAddedGroupStudentsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutAddedGroupStudentsInput = {
@@ -5441,6 +5901,12 @@ export type UserUncheckedCreateWithoutAddedGroupStudentsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutAddedGroupStudentsInput = {
@@ -5540,6 +6006,12 @@ export type UserUpdateWithoutGroupMembershipsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
@@ -5614,6 +6086,12 @@ export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutAddedGroupStudentsInput = {
@@ -5705,6 +6183,12 @@ export type UserUpdateWithoutAddedGroupStudentsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAddedGroupStudentsInput = {
@@ -5779,6 +6263,12 @@ export type UserUncheckedUpdateWithoutAddedGroupStudentsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutScheduledTemplatesInput = {
@@ -5835,6 +6325,12 @@ export type UserCreateWithoutScheduledTemplatesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutScheduledTemplatesInput = {
@@ -5891,6 +6387,12 @@ export type UserUncheckedCreateWithoutScheduledTemplatesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutScheduledTemplatesInput = {
@@ -5955,6 +6457,12 @@ export type UserCreateWithoutScheduleTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutScheduleTemplatesCreatedInput = {
@@ -6011,6 +6519,12 @@ export type UserUncheckedCreateWithoutScheduleTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutScheduleTemplatesCreatedInput = {
@@ -6110,6 +6624,12 @@ export type UserUpdateWithoutScheduledTemplatesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutScheduledTemplatesInput = {
@@ -6184,6 +6704,12 @@ export type UserUncheckedUpdateWithoutScheduledTemplatesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutScheduleTemplatesCreatedInput = {
@@ -6275,6 +6801,12 @@ export type UserUpdateWithoutScheduleTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutScheduleTemplatesCreatedInput = {
@@ -6349,6 +6881,12 @@ export type UserUncheckedUpdateWithoutScheduleTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutScheduleExceptionsCreatedInput = {
@@ -6405,6 +6943,12 @@ export type UserCreateWithoutScheduleExceptionsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutScheduleExceptionsCreatedInput = {
@@ -6461,6 +7005,12 @@ export type UserUncheckedCreateWithoutScheduleExceptionsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutScheduleExceptionsCreatedInput = {
@@ -6525,6 +7075,12 @@ export type UserCreateWithoutSubstituteExceptionsInput = {
   rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutSubstituteExceptionsInput = {
@@ -6581,6 +7137,12 @@ export type UserUncheckedCreateWithoutSubstituteExceptionsInput = {
   rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutSubstituteExceptionsInput = {
@@ -6680,6 +7242,12 @@ export type UserUpdateWithoutScheduleExceptionsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutScheduleExceptionsCreatedInput = {
@@ -6754,6 +7322,12 @@ export type UserUncheckedUpdateWithoutScheduleExceptionsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutSubstituteExceptionsInput = {
@@ -6845,6 +7419,12 @@ export type UserUpdateWithoutSubstituteExceptionsInput = {
   rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSubstituteExceptionsInput = {
@@ -6919,6 +7499,12 @@ export type UserUncheckedUpdateWithoutSubstituteExceptionsInput = {
   rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutHolidaysCreatedInput = {
@@ -6975,6 +7561,12 @@ export type UserCreateWithoutHolidaysCreatedInput = {
   rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutHolidaysCreatedInput = {
@@ -7031,6 +7623,12 @@ export type UserUncheckedCreateWithoutHolidaysCreatedInput = {
   rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutHolidaysCreatedInput = {
@@ -7130,6 +7728,12 @@ export type UserUpdateWithoutHolidaysCreatedInput = {
   rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutHolidaysCreatedInput = {
@@ -7204,6 +7808,12 @@ export type UserUncheckedUpdateWithoutHolidaysCreatedInput = {
   rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutCoinRulesCreatedInput = {
@@ -7260,6 +7870,12 @@ export type UserCreateWithoutCoinRulesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCoinRulesCreatedInput = {
@@ -7316,6 +7932,12 @@ export type UserUncheckedCreateWithoutCoinRulesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCoinRulesCreatedInput = {
@@ -7415,6 +8037,12 @@ export type UserUpdateWithoutCoinRulesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCoinRulesCreatedInput = {
@@ -7489,6 +8117,12 @@ export type UserUncheckedUpdateWithoutCoinRulesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutLedSessionsInput = {
@@ -7545,6 +8179,12 @@ export type UserCreateWithoutLedSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutLedSessionsInput = {
@@ -7601,6 +8241,12 @@ export type UserUncheckedCreateWithoutLedSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutLedSessionsInput = {
@@ -7700,6 +8346,12 @@ export type UserUpdateWithoutLedSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutLedSessionsInput = {
@@ -7774,6 +8426,12 @@ export type UserUncheckedUpdateWithoutLedSessionsInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutAttendanceAsStudentInput = {
@@ -7830,6 +8488,12 @@ export type UserCreateWithoutAttendanceAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutAttendanceAsStudentInput = {
@@ -7886,6 +8550,12 @@ export type UserUncheckedCreateWithoutAttendanceAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutAttendanceAsStudentInput = {
@@ -7950,6 +8620,12 @@ export type UserCreateWithoutAttendanceRecordedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutAttendanceRecordedInput = {
@@ -8006,6 +8682,12 @@ export type UserUncheckedCreateWithoutAttendanceRecordedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutAttendanceRecordedInput = {
@@ -8105,6 +8787,12 @@ export type UserUpdateWithoutAttendanceAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAttendanceAsStudentInput = {
@@ -8179,6 +8867,12 @@ export type UserUncheckedUpdateWithoutAttendanceAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutAttendanceRecordedInput = {
@@ -8270,6 +8964,12 @@ export type UserUpdateWithoutAttendanceRecordedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAttendanceRecordedInput = {
@@ -8344,6 +9044,12 @@ export type UserUncheckedUpdateWithoutAttendanceRecordedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutCoinTransactionsReceivedInput = {
@@ -8400,6 +9106,12 @@ export type UserCreateWithoutCoinTransactionsReceivedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCoinTransactionsReceivedInput = {
@@ -8456,6 +9168,12 @@ export type UserUncheckedCreateWithoutCoinTransactionsReceivedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCoinTransactionsReceivedInput = {
@@ -8520,6 +9238,12 @@ export type UserCreateWithoutCoinTransactionsGivenInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutCoinTransactionsGivenInput = {
@@ -8576,6 +9300,12 @@ export type UserUncheckedCreateWithoutCoinTransactionsGivenInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutCoinTransactionsGivenInput = {
@@ -8675,6 +9405,12 @@ export type UserUpdateWithoutCoinTransactionsReceivedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCoinTransactionsReceivedInput = {
@@ -8749,6 +9485,12 @@ export type UserUncheckedUpdateWithoutCoinTransactionsReceivedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutCoinTransactionsGivenInput = {
@@ -8840,6 +9582,12 @@ export type UserUpdateWithoutCoinTransactionsGivenInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCoinTransactionsGivenInput = {
@@ -8914,6 +9662,12 @@ export type UserUncheckedUpdateWithoutCoinTransactionsGivenInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutRewardCategoriesInput = {
@@ -8970,6 +9724,12 @@ export type UserCreateWithoutRewardCategoriesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutRewardCategoriesInput = {
@@ -9026,6 +9786,12 @@ export type UserUncheckedCreateWithoutRewardCategoriesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutRewardCategoriesInput = {
@@ -9125,6 +9891,12 @@ export type UserUpdateWithoutRewardCategoriesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRewardCategoriesInput = {
@@ -9199,6 +9971,12 @@ export type UserUncheckedUpdateWithoutRewardCategoriesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutRewardsCreatedInput = {
@@ -9255,6 +10033,12 @@ export type UserCreateWithoutRewardsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutRewardsCreatedInput = {
@@ -9311,6 +10095,12 @@ export type UserUncheckedCreateWithoutRewardsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutRewardsCreatedInput = {
@@ -9410,6 +10200,12 @@ export type UserUpdateWithoutRewardsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRewardsCreatedInput = {
@@ -9484,6 +10280,12 @@ export type UserUncheckedUpdateWithoutRewardsCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutPurchasesInput = {
@@ -9540,6 +10342,12 @@ export type UserCreateWithoutPurchasesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutPurchasesInput = {
@@ -9596,6 +10404,12 @@ export type UserUncheckedCreateWithoutPurchasesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutPurchasesInput = {
@@ -9660,6 +10474,12 @@ export type UserCreateWithoutPurchasesApprovedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutPurchasesApprovedInput = {
@@ -9716,6 +10536,12 @@ export type UserUncheckedCreateWithoutPurchasesApprovedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutPurchasesApprovedInput = {
@@ -9780,6 +10606,12 @@ export type UserCreateWithoutPurchasesDeliveredInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutPurchasesDeliveredInput = {
@@ -9836,6 +10668,12 @@ export type UserUncheckedCreateWithoutPurchasesDeliveredInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutPurchasesDeliveredInput = {
@@ -9935,6 +10773,12 @@ export type UserUpdateWithoutPurchasesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPurchasesInput = {
@@ -10009,6 +10853,12 @@ export type UserUncheckedUpdateWithoutPurchasesInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutPurchasesApprovedInput = {
@@ -10100,6 +10950,12 @@ export type UserUpdateWithoutPurchasesApprovedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPurchasesApprovedInput = {
@@ -10174,6 +11030,12 @@ export type UserUncheckedUpdateWithoutPurchasesApprovedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutPurchasesDeliveredInput = {
@@ -10265,6 +11127,12 @@ export type UserUpdateWithoutPurchasesDeliveredInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPurchasesDeliveredInput = {
@@ -10339,6 +11207,12 @@ export type UserUncheckedUpdateWithoutPurchasesDeliveredInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutSmsTemplatesCreatedInput = {
@@ -10395,6 +11269,12 @@ export type UserCreateWithoutSmsTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutSmsTemplatesCreatedInput = {
@@ -10451,6 +11331,12 @@ export type UserUncheckedCreateWithoutSmsTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutSmsTemplatesCreatedInput = {
@@ -10550,6 +11436,12 @@ export type UserUpdateWithoutSmsTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSmsTemplatesCreatedInput = {
@@ -10624,6 +11516,12 @@ export type UserUncheckedUpdateWithoutSmsTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutSmsLogsAsStudentInput = {
@@ -10680,6 +11578,12 @@ export type UserCreateWithoutSmsLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutSmsLogsAsStudentInput = {
@@ -10736,6 +11640,12 @@ export type UserUncheckedCreateWithoutSmsLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutSmsLogsAsStudentInput = {
@@ -10800,6 +11710,12 @@ export type UserCreateWithoutSmsLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutSmsLogsSentByInput = {
@@ -10856,6 +11772,12 @@ export type UserUncheckedCreateWithoutSmsLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutSmsLogsSentByInput = {
@@ -10955,6 +11877,12 @@ export type UserUpdateWithoutSmsLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSmsLogsAsStudentInput = {
@@ -11029,6 +11957,12 @@ export type UserUncheckedUpdateWithoutSmsLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutSmsLogsSentByInput = {
@@ -11120,6 +12054,12 @@ export type UserUpdateWithoutSmsLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSmsLogsSentByInput = {
@@ -11194,6 +12134,12 @@ export type UserUncheckedUpdateWithoutSmsLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutEmailTemplatesCreatedInput = {
@@ -11250,6 +12196,12 @@ export type UserCreateWithoutEmailTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutEmailTemplatesCreatedInput = {
@@ -11306,6 +12258,12 @@ export type UserUncheckedCreateWithoutEmailTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutEmailTemplatesCreatedInput = {
@@ -11405,6 +12363,12 @@ export type UserUpdateWithoutEmailTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutEmailTemplatesCreatedInput = {
@@ -11479,6 +12443,12 @@ export type UserUncheckedUpdateWithoutEmailTemplatesCreatedInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutEmailLogsAsStudentInput = {
@@ -11535,6 +12505,12 @@ export type UserCreateWithoutEmailLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutEmailLogsAsStudentInput = {
@@ -11591,6 +12567,12 @@ export type UserUncheckedCreateWithoutEmailLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutEmailLogsAsStudentInput = {
@@ -11655,6 +12637,12 @@ export type UserCreateWithoutEmailLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutEmailLogsSentByInput = {
@@ -11711,6 +12699,12 @@ export type UserUncheckedCreateWithoutEmailLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutEmailLogsSentByInput = {
@@ -11810,6 +12804,12 @@ export type UserUpdateWithoutEmailLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutEmailLogsAsStudentInput = {
@@ -11884,6 +12884,12 @@ export type UserUncheckedUpdateWithoutEmailLogsAsStudentInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUpsertWithoutEmailLogsSentByInput = {
@@ -11975,6 +12981,12 @@ export type UserUpdateWithoutEmailLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutEmailLogsSentByInput = {
@@ -12049,6 +13061,12 @@ export type UserUncheckedUpdateWithoutEmailLogsSentByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutAuditLogsCreatedByInput = {
@@ -12105,6 +13123,12 @@ export type UserCreateWithoutAuditLogsCreatedByInput = {
   rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutAuditLogsCreatedByInput = {
@@ -12161,6 +13185,12 @@ export type UserUncheckedCreateWithoutAuditLogsCreatedByInput = {
   rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutAuditLogsCreatedByInput = {
@@ -12260,6 +13290,12 @@ export type UserUpdateWithoutAuditLogsCreatedByInput = {
   rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAuditLogsCreatedByInput = {
@@ -12334,6 +13370,12 @@ export type UserUncheckedUpdateWithoutAuditLogsCreatedByInput = {
   rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserCreateWithoutIdempotencyKeysInput = {
@@ -12390,6 +13432,12 @@ export type UserCreateWithoutIdempotencyKeysInput = {
   auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
 };
 
 export type UserUncheckedCreateWithoutIdempotencyKeysInput = {
@@ -12446,6 +13494,12 @@ export type UserUncheckedCreateWithoutIdempotencyKeysInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
   holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
 };
 
 export type UserCreateOrConnectWithoutIdempotencyKeysInput = {
@@ -12545,6 +13599,12 @@ export type UserUpdateWithoutIdempotencyKeysInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutIdempotencyKeysInput = {
@@ -12619,6 +13679,1866 @@ export type UserUncheckedUpdateWithoutIdempotencyKeysInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserCreateWithoutTelegramLinksInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput;
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput;
+  archivedBy?: Prisma.UserCreateNestedOneWithoutArchivedUsersInput;
+  archivedUsers?: Prisma.UserCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
+};
+
+export type UserUncheckedCreateWithoutTelegramLinksInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  archivedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenantId: string;
+  roleId: string;
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput;
+  archivedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardUncheckedCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
+};
+
+export type UserCreateOrConnectWithoutTelegramLinksInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinksInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinksInput
+  >;
+};
+
+export type UserUpsertWithoutTelegramLinksInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramLinksInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinksInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinksInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinksInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutTelegramLinksInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramLinksInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinksInput
+  >;
+};
+
+export type UserUpdateWithoutTelegramLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput;
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput;
+  archivedBy?: Prisma.UserUpdateOneWithoutArchivedUsersNestedInput;
+  archivedUsers?: Prisma.UserUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutTelegramLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  archivedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput;
+  archivedUsers?: Prisma.UserUncheckedUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUncheckedUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUncheckedUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUncheckedUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserCreateWithoutTelegramLinkTokensInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput;
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput;
+  archivedBy?: Prisma.UserCreateNestedOneWithoutArchivedUsersInput;
+  archivedUsers?: Prisma.UserCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
+};
+
+export type UserUncheckedCreateWithoutTelegramLinkTokensInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  archivedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenantId: string;
+  roleId: string;
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput;
+  archivedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardUncheckedCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
+};
+
+export type UserCreateOrConnectWithoutTelegramLinkTokensInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkTokensInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput
+  >;
+};
+
+export type UserCreateWithoutTelegramTokensCreatedInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput;
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput;
+  archivedBy?: Prisma.UserCreateNestedOneWithoutArchivedUsersInput;
+  archivedUsers?: Prisma.UserCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
+};
+
+export type UserUncheckedCreateWithoutTelegramTokensCreatedInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  archivedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenantId: string;
+  roleId: string;
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput;
+  archivedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardUncheckedCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
+};
+
+export type UserCreateOrConnectWithoutTelegramTokensCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramTokensCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTelegramTokensCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutTelegramLinkTokensInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramLinkTokensInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinkTokensInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkTokensInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutTelegramLinkTokensInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramLinkTokensInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinkTokensInput
+  >;
+};
+
+export type UserUpdateWithoutTelegramLinkTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput;
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput;
+  archivedBy?: Prisma.UserUpdateOneWithoutArchivedUsersNestedInput;
+  archivedUsers?: Prisma.UserUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutTelegramLinkTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  archivedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput;
+  archivedUsers?: Prisma.UserUncheckedUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUncheckedUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUncheckedUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUncheckedUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserUpsertWithoutTelegramTokensCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramTokensCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramTokensCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramTokensCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTelegramTokensCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutTelegramTokensCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramTokensCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramTokensCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutTelegramTokensCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput;
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput;
+  archivedBy?: Prisma.UserUpdateOneWithoutArchivedUsersNestedInput;
+  archivedUsers?: Prisma.UserUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutTelegramTokensCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  archivedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput;
+  archivedUsers?: Prisma.UserUncheckedUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUncheckedUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUncheckedUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUncheckedUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserCreateWithoutTelegramLinkRequestsInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput;
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput;
+  archivedBy?: Prisma.UserCreateNestedOneWithoutArchivedUsersInput;
+  archivedUsers?: Prisma.UserCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
+};
+
+export type UserUncheckedCreateWithoutTelegramLinkRequestsInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  archivedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenantId: string;
+  roleId: string;
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput;
+  archivedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardUncheckedCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
+};
+
+export type UserCreateOrConnectWithoutTelegramLinkRequestsInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkRequestsInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkRequestsInput
+  >;
+};
+
+export type UserUpsertWithoutTelegramLinkRequestsInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramLinkRequestsInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinkRequestsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTelegramLinkRequestsInput,
+    Prisma.UserUncheckedCreateWithoutTelegramLinkRequestsInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutTelegramLinkRequestsInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutTelegramLinkRequestsInput,
+    Prisma.UserUncheckedUpdateWithoutTelegramLinkRequestsInput
+  >;
+};
+
+export type UserUpdateWithoutTelegramLinkRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput;
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput;
+  archivedBy?: Prisma.UserUpdateOneWithoutArchivedUsersNestedInput;
+  archivedUsers?: Prisma.UserUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutTelegramLinkRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  archivedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput;
+  archivedUsers?: Prisma.UserUncheckedUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUncheckedUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUncheckedUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUncheckedUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserCreateWithoutNotificationSettingsUpdatedInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput;
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput;
+  archivedBy?: Prisma.UserCreateNestedOneWithoutArchivedUsersInput;
+  archivedUsers?: Prisma.UserCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStudentInput;
+};
+
+export type UserUncheckedCreateWithoutNotificationSettingsUpdatedInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  archivedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenantId: string;
+  roleId: string;
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput;
+  archivedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardUncheckedCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStudentInput;
+};
+
+export type UserCreateOrConnectWithoutNotificationSettingsUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationSettingsUpdatedInput,
+    Prisma.UserUncheckedCreateWithoutNotificationSettingsUpdatedInput
+  >;
+};
+
+export type UserUpsertWithoutNotificationSettingsUpdatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutNotificationSettingsUpdatedInput,
+    Prisma.UserUncheckedUpdateWithoutNotificationSettingsUpdatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationSettingsUpdatedInput,
+    Prisma.UserUncheckedCreateWithoutNotificationSettingsUpdatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutNotificationSettingsUpdatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutNotificationSettingsUpdatedInput,
+    Prisma.UserUncheckedUpdateWithoutNotificationSettingsUpdatedInput
+  >;
+};
+
+export type UserUpdateWithoutNotificationSettingsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput;
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput;
+  archivedBy?: Prisma.UserUpdateOneWithoutArchivedUsersNestedInput;
+  archivedUsers?: Prisma.UserUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutNotificationSettingsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  archivedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput;
+  archivedUsers?: Prisma.UserUncheckedUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUncheckedUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUncheckedUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUncheckedUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
+};
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput;
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput;
+  archivedBy?: Prisma.UserCreateNestedOneWithoutArchivedUsersInput;
+  archivedUsers?: Prisma.UserCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingCreateNestedManyWithoutUpdatedByInput;
+};
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string;
+  username: string;
+  phone: string;
+  passwordHash: string;
+  fullName: string;
+  email?: string | null;
+  avatarUrl?: string | null;
+  parentPhone?: string | null;
+  isActive?: boolean;
+  isDeleted?: boolean;
+  archivedAt?: Date | string | null;
+  archivedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  passwordResetToken?: string | null;
+  passwordResetExpiry?: Date | string | null;
+  tenantId: string;
+  roleId: string;
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput;
+  archivedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutArchivedByInput;
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput;
+  taughtGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutTeacherInput;
+  createdGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutStudentInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedCreateNestedManyWithoutAddedByInput;
+  ledSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutTeacherInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutStudentInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutTeacherInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardsCreated?: Prisma.RewardUncheckedCreateNestedManyWithoutCreatedByInput;
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutStudentInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedCreateNestedManyWithoutApprovedByInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedCreateNestedManyWithoutDeliveredByInput;
+  createdCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  createdSubjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedCreateNestedManyWithoutStudentInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedCreateNestedManyWithoutSentByInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedCreateNestedManyWithoutStudentInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedCreateNestedManyWithoutSentByInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedCreateNestedManyWithoutTeacherInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutCreatedByInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutCreatedByInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedCreateNestedManyWithoutCreatedByInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedCreateNestedManyWithoutCreatedByUserInput;
+  holidaysCreated?: Prisma.HolidayUncheckedCreateNestedManyWithoutCreatedByInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedCreateNestedManyWithoutTeacherInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedCreateNestedManyWithoutUserInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutCreatedByInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput;
+};
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationsInput,
+    Prisma.UserUncheckedCreateWithoutNotificationsInput
+  >;
+};
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutNotificationsInput,
+    Prisma.UserUncheckedUpdateWithoutNotificationsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutNotificationsInput,
+    Prisma.UserUncheckedCreateWithoutNotificationsInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutNotificationsInput,
+    Prisma.UserUncheckedUpdateWithoutNotificationsInput
+  >;
+};
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput;
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput;
+  archivedBy?: Prisma.UserUpdateOneWithoutArchivedUsersNestedInput;
+  archivedUsers?: Prisma.UserUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  phone?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  parentPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  archivedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  archivedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  passwordResetToken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  passwordResetExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput;
+  archivedUsers?: Prisma.UserUncheckedUpdateManyWithoutArchivedByNestedInput;
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput;
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput;
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput;
+  taughtGroups?: Prisma.GroupUncheckedUpdateManyWithoutTeacherNestedInput;
+  createdGroups?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput;
+  groupMemberships?: Prisma.GroupStudentUncheckedUpdateManyWithoutStudentNestedInput;
+  addedGroupStudents?: Prisma.GroupStudentUncheckedUpdateManyWithoutAddedByNestedInput;
+  ledSessions?: Prisma.SessionUncheckedUpdateManyWithoutTeacherNestedInput;
+  attendanceRecorded?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput;
+  attendanceAsStudent?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsReceived?: Prisma.CoinTransactionUncheckedUpdateManyWithoutStudentNestedInput;
+  coinTransactionsGiven?: Prisma.CoinTransactionUncheckedUpdateManyWithoutTeacherNestedInput;
+  coinRulesCreated?: Prisma.CoinRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardsCreated?: Prisma.RewardUncheckedUpdateManyWithoutCreatedByNestedInput;
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutStudentNestedInput;
+  purchasesApproved?: Prisma.PurchaseUncheckedUpdateManyWithoutApprovedByNestedInput;
+  purchasesDelivered?: Prisma.PurchaseUncheckedUpdateManyWithoutDeliveredByNestedInput;
+  createdCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  createdSubjects?: Prisma.SubjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsLogsAsStudent?: Prisma.SmsLogUncheckedUpdateManyWithoutStudentNestedInput;
+  smsLogsSentBy?: Prisma.SmsLogUncheckedUpdateManyWithoutSentByNestedInput;
+  emailLogsAsStudent?: Prisma.EmailLogUncheckedUpdateManyWithoutStudentNestedInput;
+  emailLogsSentBy?: Prisma.EmailLogUncheckedUpdateManyWithoutSentByNestedInput;
+  scheduleTemplatesCreated?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  scheduledTemplates?: Prisma.ScheduleTemplateUncheckedUpdateManyWithoutTeacherNestedInput;
+  scheduleExceptionsCreated?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  smsTemplatesCreated?: Prisma.SmsTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  emailTemplatesCreated?: Prisma.EmailTemplateUncheckedUpdateManyWithoutCreatedByNestedInput;
+  rewardCategories?: Prisma.RewardCategoryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
+  holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
+  substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
 };
 
 export type UserCreateManyTenantInput = {
@@ -12712,6 +15632,12 @@ export type UserUpdateWithoutTenantInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutTenantInput = {
@@ -12786,6 +15712,12 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateManyWithoutTenantInput = {
@@ -12919,6 +15851,12 @@ export type UserUpdateWithoutRoleInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -12993,6 +15931,12 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -13148,6 +16092,12 @@ export type UserUpdateWithoutCreatedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCreatedByInput = {
@@ -13222,6 +16172,12 @@ export type UserUncheckedUpdateWithoutCreatedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateManyWithoutCreatedByInput = {
@@ -13333,6 +16289,12 @@ export type UserUpdateWithoutArchivedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutArchivedByInput = {
@@ -13404,6 +16366,12 @@ export type UserUncheckedUpdateWithoutArchivedByInput = {
   auditLogsCreatedBy?: Prisma.AuditLogUncheckedUpdateManyWithoutCreatedByUserNestedInput;
   holidaysCreated?: Prisma.HolidayUncheckedUpdateManyWithoutCreatedByNestedInput;
   substituteExceptions?: Prisma.ScheduleExceptionUncheckedUpdateManyWithoutTeacherNestedInput;
+  telegramLinks?: Prisma.TelegramLinkUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput;
+  telegramLinkRequests?: Prisma.TelegramLinkRequestUncheckedUpdateManyWithoutUserNestedInput;
+  telegramTokensCreated?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutCreatedByNestedInput;
+  notificationSettingsUpdated?: Prisma.TenantNotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStudentNestedInput;
 };
 
 export type UserUncheckedUpdateManyWithoutArchivedByInput = {
@@ -13481,6 +16449,12 @@ export type UserCountOutputType = {
   auditLogsCreatedBy: number;
   holidaysCreated: number;
   substituteExceptions: number;
+  telegramLinks: number;
+  telegramLinkTokens: number;
+  telegramLinkRequests: number;
+  telegramTokensCreated: number;
+  notificationSettingsUpdated: number;
+  notifications: number;
 };
 
 export type UserCountOutputTypeSelect<
@@ -13536,6 +16510,18 @@ export type UserCountOutputTypeSelect<
   substituteExceptions?:
     | boolean
     | UserCountOutputTypeCountSubstituteExceptionsArgs;
+  telegramLinks?: boolean | UserCountOutputTypeCountTelegramLinksArgs;
+  telegramLinkTokens?: boolean | UserCountOutputTypeCountTelegramLinkTokensArgs;
+  telegramLinkRequests?:
+    | boolean
+    | UserCountOutputTypeCountTelegramLinkRequestsArgs;
+  telegramTokensCreated?:
+    | boolean
+    | UserCountOutputTypeCountTelegramTokensCreatedArgs;
+  notificationSettingsUpdated?:
+    | boolean
+    | UserCountOutputTypeCountNotificationSettingsUpdatedArgs;
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs;
 };
 
 /**
@@ -13881,6 +16867,66 @@ export type UserCountOutputTypeCountSubstituteExceptionsArgs<
   where?: Prisma.ScheduleExceptionWhereInput;
 };
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTelegramLinksArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TelegramLinkWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTelegramLinkTokensArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TelegramLinkTokenWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTelegramLinkRequestsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TelegramLinkRequestWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTelegramTokensCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TelegramLinkTokenWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNotificationSettingsUpdatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TenantNotificationSettingWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNotificationsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.NotificationWhereInput;
+};
+
 export type UserSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -13960,6 +17006,18 @@ export type UserSelect<
     substituteExceptions?:
       | boolean
       | Prisma.User$substituteExceptionsArgs<ExtArgs>;
+    telegramLinks?: boolean | Prisma.User$telegramLinksArgs<ExtArgs>;
+    telegramLinkTokens?: boolean | Prisma.User$telegramLinkTokensArgs<ExtArgs>;
+    telegramLinkRequests?:
+      | boolean
+      | Prisma.User$telegramLinkRequestsArgs<ExtArgs>;
+    telegramTokensCreated?:
+      | boolean
+      | Prisma.User$telegramTokensCreatedArgs<ExtArgs>;
+    notificationSettingsUpdated?:
+      | boolean
+      | Prisma.User$notificationSettingsUpdatedArgs<ExtArgs>;
+    notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['user']
@@ -14134,6 +17192,18 @@ export type UserInclude<
   substituteExceptions?:
     | boolean
     | Prisma.User$substituteExceptionsArgs<ExtArgs>;
+  telegramLinks?: boolean | Prisma.User$telegramLinksArgs<ExtArgs>;
+  telegramLinkTokens?: boolean | Prisma.User$telegramLinkTokensArgs<ExtArgs>;
+  telegramLinkRequests?:
+    | boolean
+    | Prisma.User$telegramLinkRequestsArgs<ExtArgs>;
+  telegramTokensCreated?:
+    | boolean
+    | Prisma.User$telegramTokensCreatedArgs<ExtArgs>;
+  notificationSettingsUpdated?:
+    | boolean
+    | Prisma.User$notificationSettingsUpdatedArgs<ExtArgs>;
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>;
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<
@@ -14199,6 +17269,12 @@ export type $UserPayload<
     auditLogsCreatedBy: Prisma.$AuditLogPayload<ExtArgs>[];
     holidaysCreated: Prisma.$HolidayPayload<ExtArgs>[];
     substituteExceptions: Prisma.$ScheduleExceptionPayload<ExtArgs>[];
+    telegramLinks: Prisma.$TelegramLinkPayload<ExtArgs>[];
+    telegramLinkTokens: Prisma.$TelegramLinkTokenPayload<ExtArgs>[];
+    telegramLinkRequests: Prisma.$TelegramLinkRequestPayload<ExtArgs>[];
+    telegramTokensCreated: Prisma.$TelegramLinkTokenPayload<ExtArgs>[];
+    notificationSettingsUpdated: Prisma.$TenantNotificationSettingPayload<ExtArgs>[];
+    notifications: Prisma.$NotificationPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -15224,6 +18300,83 @@ export interface Prisma__UserClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$ScheduleExceptionPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  telegramLinks<T extends Prisma.User$telegramLinksArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$telegramLinksArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TelegramLinkPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  telegramLinkTokens<
+    T extends Prisma.User$telegramLinkTokensArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.User$telegramLinkTokensArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TelegramLinkTokenPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  telegramLinkRequests<
+    T extends Prisma.User$telegramLinkRequestsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.User$telegramLinkRequestsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TelegramLinkRequestPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  telegramTokensCreated<
+    T extends Prisma.User$telegramTokensCreatedArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.User$telegramTokensCreatedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TelegramLinkTokenPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  notificationSettingsUpdated<
+    T extends Prisma.User$notificationSettingsUpdatedArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.User$notificationSettingsUpdatedArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TenantNotificationSettingPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$NotificationPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -16796,6 +19949,192 @@ export type User$substituteExceptionsArgs<
   distinct?:
     | Prisma.ScheduleExceptionScalarFieldEnum
     | Prisma.ScheduleExceptionScalarFieldEnum[];
+};
+
+/**
+ * User.telegramLinks
+ */
+export type User$telegramLinksArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TelegramLink
+   */
+  select?: Prisma.TelegramLinkSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TelegramLink
+   */
+  omit?: Prisma.TelegramLinkOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TelegramLinkInclude<ExtArgs> | null;
+  where?: Prisma.TelegramLinkWhereInput;
+  orderBy?:
+    | Prisma.TelegramLinkOrderByWithRelationInput
+    | Prisma.TelegramLinkOrderByWithRelationInput[];
+  cursor?: Prisma.TelegramLinkWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TelegramLinkScalarFieldEnum
+    | Prisma.TelegramLinkScalarFieldEnum[];
+};
+
+/**
+ * User.telegramLinkTokens
+ */
+export type User$telegramLinkTokensArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TelegramLinkToken
+   */
+  select?: Prisma.TelegramLinkTokenSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TelegramLinkToken
+   */
+  omit?: Prisma.TelegramLinkTokenOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TelegramLinkTokenInclude<ExtArgs> | null;
+  where?: Prisma.TelegramLinkTokenWhereInput;
+  orderBy?:
+    | Prisma.TelegramLinkTokenOrderByWithRelationInput
+    | Prisma.TelegramLinkTokenOrderByWithRelationInput[];
+  cursor?: Prisma.TelegramLinkTokenWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TelegramLinkTokenScalarFieldEnum
+    | Prisma.TelegramLinkTokenScalarFieldEnum[];
+};
+
+/**
+ * User.telegramLinkRequests
+ */
+export type User$telegramLinkRequestsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TelegramLinkRequest
+   */
+  select?: Prisma.TelegramLinkRequestSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TelegramLinkRequest
+   */
+  omit?: Prisma.TelegramLinkRequestOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TelegramLinkRequestInclude<ExtArgs> | null;
+  where?: Prisma.TelegramLinkRequestWhereInput;
+  orderBy?:
+    | Prisma.TelegramLinkRequestOrderByWithRelationInput
+    | Prisma.TelegramLinkRequestOrderByWithRelationInput[];
+  cursor?: Prisma.TelegramLinkRequestWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TelegramLinkRequestScalarFieldEnum
+    | Prisma.TelegramLinkRequestScalarFieldEnum[];
+};
+
+/**
+ * User.telegramTokensCreated
+ */
+export type User$telegramTokensCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TelegramLinkToken
+   */
+  select?: Prisma.TelegramLinkTokenSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TelegramLinkToken
+   */
+  omit?: Prisma.TelegramLinkTokenOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TelegramLinkTokenInclude<ExtArgs> | null;
+  where?: Prisma.TelegramLinkTokenWhereInput;
+  orderBy?:
+    | Prisma.TelegramLinkTokenOrderByWithRelationInput
+    | Prisma.TelegramLinkTokenOrderByWithRelationInput[];
+  cursor?: Prisma.TelegramLinkTokenWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TelegramLinkTokenScalarFieldEnum
+    | Prisma.TelegramLinkTokenScalarFieldEnum[];
+};
+
+/**
+ * User.notificationSettingsUpdated
+ */
+export type User$notificationSettingsUpdatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TenantNotificationSetting
+   */
+  select?: Prisma.TenantNotificationSettingSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TenantNotificationSetting
+   */
+  omit?: Prisma.TenantNotificationSettingOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TenantNotificationSettingInclude<ExtArgs> | null;
+  where?: Prisma.TenantNotificationSettingWhereInput;
+  orderBy?:
+    | Prisma.TenantNotificationSettingOrderByWithRelationInput
+    | Prisma.TenantNotificationSettingOrderByWithRelationInput[];
+  cursor?: Prisma.TenantNotificationSettingWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TenantNotificationSettingScalarFieldEnum
+    | Prisma.TenantNotificationSettingScalarFieldEnum[];
+};
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null;
+  where?: Prisma.NotificationWhereInput;
+  orderBy?:
+    | Prisma.NotificationOrderByWithRelationInput
+    | Prisma.NotificationOrderByWithRelationInput[];
+  cursor?: Prisma.NotificationWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.NotificationScalarFieldEnum
+    | Prisma.NotificationScalarFieldEnum[];
 };
 
 /**

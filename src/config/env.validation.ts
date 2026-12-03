@@ -17,6 +17,9 @@ import {
 
 const isProd = (o: EnvironmentVariables) => o.NODE_ENV === 'production';
 
+export const TELEGRAM_MODES = ['webhook', 'polling', 'off'] as const;
+export type TelegramMode = (typeof TELEGRAM_MODES)[number];
+
 /**
  * Server ishga tushishidan oldin tekshiriladigan muhit o'zgaruvchilari. Xato bo'lsa server
  * ishga tushmaydi (birinchi login yoki email paytida emas). Seed uchun kerak bo'lgan
@@ -120,6 +123,46 @@ export class EnvironmentVariables {
   @IsInt()
   @Min(1000)
   DB_CONNECT_TIMEOUT_MS?: number;
+
+  // ─── Telegram bot ───────────────────────────────────────────
+  // webhook — production (Telegram so'rovni PUBLIC_API_URL ga yuboradi), polling — lokal dev,
+  // off — bot o'chiq (standart)
+  @IsOptional()
+  @IsIn(TELEGRAM_MODES)
+  TELEGRAM_MODE: TelegramMode = 'off';
+
+  @ValidateIf(isTelegramOn)
+  @IsString()
+  @Matches(/^\d+:[A-Za-z0-9_-]{30,}$/, {
+    message:
+      "TELEGRAM_BOT_TOKEN noto'g'ri (BotFather bergan token: 123456:ABC...)",
+  })
+  TELEGRAM_BOT_TOKEN?: string;
+
+  // Ulash havolasi uchun (t.me/<username>), @ belgisisiz
+  @ValidateIf(isTelegramOn)
+  @IsString()
+  @Matches(/^[A-Za-z0-9_]{5,32}$/, {
+    message: "TELEGRAM_BOT_USERNAME — bot username'i, @ belgisisiz",
+  })
+  TELEGRAM_BOT_USERNAME?: string;
+
+  // Telegram har bir webhook so'rovida X-Telegram-Bot-Api-Secret-Token sifatida yuboradi
+  @ValidateIf((o: EnvironmentVariables) => o.TELEGRAM_MODE === 'webhook')
+  @IsString()
+  @Matches(/^[A-Za-z0-9_-]{32,256}$/, {
+    message: 'TELEGRAM_WEBHOOK_SECRET — kamida 32 belgi, faqat A-Z a-z 0-9 _ -',
+  })
+  TELEGRAM_WEBHOOK_SECRET?: string;
+
+  // Backend'ning tashqi HTTPS manzili (webhook: <PUBLIC_API_URL>/api/telegram/webhook)
+  @ValidateIf((o: EnvironmentVariables) => o.TELEGRAM_MODE === 'webhook')
+  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  PUBLIC_API_URL?: string;
+}
+
+function isTelegramOn(o: EnvironmentVariables): boolean {
+  return (o.TELEGRAM_MODE ?? 'off') !== 'off';
 }
 
 // Production'da JWT kalitlari kamida shuncha belgi va o'zaro farqli bo'lishi shart

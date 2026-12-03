@@ -123,7 +123,7 @@ export class UsersController {
   @Patch('me')
   @ApiOperation({
     summary:
-      "O'z profilini tahrirlash — barcha rollar. Maydonlar: username, fullName, phone, parentPhone, email, avatarUrl (rol/tenant/parol shu yerdan o'zgarmaydi)",
+      "O'z profilini tahrirlash — barcha rollar. Maydonlar: username, fullName, phone, email, avatarUrl (rol/tenant/parol/parentPhone shu yerdan o'zgarmaydi — parentPhone faqat admin orqali)",
   })
   @ApiResponse({
     status: 409,

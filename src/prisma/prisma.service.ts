@@ -41,6 +41,10 @@ export class PrismaService
       idleTimeoutMillis: config.get<number>('DB_POOL_IDLE_MS') ?? 30_000,
       connectionTimeoutMillis:
         config.get<number>('DB_CONNECT_TIMEOUT_MS') ?? 10_000,
+      // Sessiya timezone'i doim UTC: adapter `Date` ni offset'siz UTC vaqt sifatida yuboradi va
+      // o'qishda offset'ni tashlaydi. Server timezone'i boshqa bo'lsa (masalan Asia/Seoul),
+      // Prisma yozgan vaqtlar bazada siljiydi va `now()` / `@default(now())` bilan mos kelmaydi
+      options: '-c TimeZone=UTC',
     });
     super({
       adapter,

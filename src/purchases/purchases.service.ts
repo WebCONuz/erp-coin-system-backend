@@ -21,6 +21,7 @@ import { AuditLogService } from 'src/audit-log/audit-log.service';
 import { CoinTransactionsService } from 'src/coin-transaction/coin-transaction.service';
 import { AUDIT_ENTITY } from 'src/audit-log/utils/audit-entry';
 import { EFFECTIVE_COIN_TX_WHERE } from 'src/coin-transaction/constants/effective-transaction';
+import { NotificationsService } from 'src/notifications/notifications.service';
 
 // Xarid holatlari oqimi:
 //   pending ──▶ approved ──▶ delivered
@@ -51,6 +52,7 @@ export class PurchasesService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditLogService,
     private readonly coinTrx: CoinTransactionsService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   // Xaridlarni faqat student (o'zinikini) va admin+ ko'radi. RolesGuard level
@@ -194,6 +196,13 @@ export class PurchasesService {
       const updated = await this.prisma.$transaction(async (tx) => {
         await this.applyStatusChange(tx, id, fromStatuses, statusData);
         await tx.auditLog.create({ data: auditData });
+
+        // Ota-onaga xarid holati (Telegram) — shu tx'da navbatga
+        await this.notifications.enqueuePurchaseStatus(tx, {
+          tenantId,
+          purchaseId: id,
+          studentId: purchase.studentId,
+        });
         return tx.purchase.findUniqueOrThrow({
           where: { id },
           include: PURCHASE_INCLUDE,
@@ -213,6 +222,13 @@ export class PurchasesService {
     return this.prisma.$transaction(async (tx) => {
       await this.applyStatusChange(tx, id, fromStatuses, statusData);
       await tx.auditLog.create({ data: auditData });
+
+      // Ota-onaga xarid holati (Telegram) — shu tx'da navbatga
+      await this.notifications.enqueuePurchaseStatus(tx, {
+        tenantId,
+        purchaseId: id,
+        studentId: purchase.studentId,
+      });
 
       // Hamyon boshqa coin amallari kabi qulflanadi (balansga ta'sir qiladigan har bir tx)
       const wallet = await this.coinTrx.lockWallet(tx, purchase.studentId);

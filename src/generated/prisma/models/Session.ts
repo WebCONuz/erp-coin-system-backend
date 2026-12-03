@@ -375,6 +375,7 @@ export type SessionWhereInput = {
   > | null;
   attendanceRecords?: Prisma.AttendanceRecordListRelationFilter;
   transactions?: Prisma.CoinTransactionListRelationFilter;
+  notifications?: Prisma.NotificationListRelationFilter;
 };
 
 export type SessionOrderByWithRelationInput = {
@@ -408,6 +409,7 @@ export type SessionOrderByWithRelationInput = {
   template?: Prisma.ScheduleTemplateOrderByWithRelationInput;
   attendanceRecords?: Prisma.AttendanceRecordOrderByRelationAggregateInput;
   transactions?: Prisma.CoinTransactionOrderByRelationAggregateInput;
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput;
 };
 
 export type SessionWhereUniqueInput = Prisma.AtLeast<
@@ -462,6 +464,7 @@ export type SessionWhereUniqueInput = Prisma.AtLeast<
     > | null;
     attendanceRecords?: Prisma.AttendanceRecordListRelationFilter;
     transactions?: Prisma.CoinTransactionListRelationFilter;
+    notifications?: Prisma.NotificationListRelationFilter;
   },
   'id'
 >;
@@ -584,6 +587,7 @@ export type SessionCreateInput = {
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateInput = {
@@ -611,6 +615,7 @@ export type SessionUncheckedCreateInput = {
   templateId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUpdateInput = {
@@ -654,6 +659,7 @@ export type SessionUpdateInput = {
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateInput = {
@@ -697,6 +703,7 @@ export type SessionUncheckedUpdateInput = {
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionCreateManyInput = {
@@ -1529,6 +1536,34 @@ export type SessionUpdateOneWithoutTransactionsNestedInput = {
   >;
 };
 
+export type SessionCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<
+    Prisma.SessionCreateWithoutNotificationsInput,
+    Prisma.SessionUncheckedCreateWithoutNotificationsInput
+  >;
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutNotificationsInput;
+  connect?: Prisma.SessionWhereUniqueInput;
+};
+
+export type SessionUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.SessionCreateWithoutNotificationsInput,
+    Prisma.SessionUncheckedCreateWithoutNotificationsInput
+  >;
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutNotificationsInput;
+  upsert?: Prisma.SessionUpsertWithoutNotificationsInput;
+  disconnect?: Prisma.SessionWhereInput | boolean;
+  delete?: Prisma.SessionWhereInput | boolean;
+  connect?: Prisma.SessionWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.SessionUpdateToOneWithWhereWithoutNotificationsInput,
+      Prisma.SessionUpdateWithoutNotificationsInput
+    >,
+    Prisma.SessionUncheckedUpdateWithoutNotificationsInput
+  >;
+};
+
 export type SessionCreateWithoutTenantInput = {
   id?: string;
   sessionDate: Date | string;
@@ -1553,6 +1588,7 @@ export type SessionCreateWithoutTenantInput = {
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutTenantInput = {
@@ -1579,6 +1615,7 @@ export type SessionUncheckedCreateWithoutTenantInput = {
   templateId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutTenantInput = {
@@ -1678,6 +1715,7 @@ export type SessionCreateWithoutTeacherInput = {
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutTeacherInput = {
@@ -1704,6 +1742,7 @@ export type SessionUncheckedCreateWithoutTeacherInput = {
   templateId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutTeacherInput = {
@@ -1773,6 +1812,7 @@ export type SessionCreateWithoutSubjectInput = {
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutSubjectInput = {
@@ -1799,6 +1839,7 @@ export type SessionUncheckedCreateWithoutSubjectInput = {
   templateId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutSubjectInput = {
@@ -1868,6 +1909,7 @@ export type SessionCreateWithoutRoomInput = {
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutRoomInput = {
@@ -1894,6 +1936,7 @@ export type SessionUncheckedCreateWithoutRoomInput = {
   templateId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutRoomInput = {
@@ -1961,6 +2004,7 @@ export type SessionCreateWithoutGroupInput = {
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutGroupInput = {
@@ -1987,6 +2031,7 @@ export type SessionUncheckedCreateWithoutGroupInput = {
   templateId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutGroupInput = {
@@ -2056,6 +2101,7 @@ export type SessionCreateWithoutTemplateInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutTemplateInput = {
@@ -2082,6 +2128,7 @@ export type SessionUncheckedCreateWithoutTemplateInput = {
   subjectId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutTemplateInput = {
@@ -2151,6 +2198,7 @@ export type SessionCreateWithoutAttendanceRecordsInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutSessionsInput;
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutAttendanceRecordsInput = {
@@ -2177,6 +2225,7 @@ export type SessionUncheckedCreateWithoutAttendanceRecordsInput = {
   subjectId?: string | null;
   templateId?: string | null;
   transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutAttendanceRecordsInput = {
@@ -2247,6 +2296,7 @@ export type SessionUpdateWithoutAttendanceRecordsInput = {
   subject?: Prisma.SubjectUpdateOneWithoutSessionsNestedInput;
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutAttendanceRecordsInput = {
@@ -2289,6 +2339,7 @@ export type SessionUncheckedUpdateWithoutAttendanceRecordsInput = {
   subjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionCreateWithoutTransactionsInput = {
@@ -2315,6 +2366,7 @@ export type SessionCreateWithoutTransactionsInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutSessionsInput;
   template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionUncheckedCreateWithoutTransactionsInput = {
@@ -2341,6 +2393,7 @@ export type SessionUncheckedCreateWithoutTransactionsInput = {
   subjectId?: string | null;
   templateId?: string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSessionInput;
 };
 
 export type SessionCreateOrConnectWithoutTransactionsInput = {
@@ -2411,6 +2464,7 @@ export type SessionUpdateWithoutTransactionsInput = {
   subject?: Prisma.SubjectUpdateOneWithoutSessionsNestedInput;
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutTransactionsInput = {
@@ -2453,6 +2507,175 @@ export type SessionUncheckedUpdateWithoutTransactionsInput = {
   subjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type SessionCreateWithoutNotificationsInput = {
+  id?: string;
+  sessionDate: Date | string;
+  startTime?: string | null;
+  endTime?: string | null;
+  sessionType?: $Enums.SessionType;
+  evaluationMode?: $Enums.EvaluationMode;
+  maxScore?: number | null;
+  topic?: string | null;
+  isLocked?: boolean;
+  isChecked?: boolean;
+  checkedAt?: Date | string | null;
+  isDeleted?: boolean;
+  lockedAt?: Date | string | null;
+  lockedById?: string | null;
+  createdAt?: Date | string;
+  deletedAt?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutSessionsInput;
+  group: Prisma.GroupCreateNestedOneWithoutSessionsInput;
+  room: Prisma.RoomCreateNestedOneWithoutSessionsInput;
+  teacher: Prisma.UserCreateNestedOneWithoutLedSessionsInput;
+  subject?: Prisma.SubjectCreateNestedOneWithoutSessionsInput;
+  template?: Prisma.ScheduleTemplateCreateNestedOneWithoutSessionsInput;
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutSessionInput;
+  transactions?: Prisma.CoinTransactionCreateNestedManyWithoutSessionInput;
+};
+
+export type SessionUncheckedCreateWithoutNotificationsInput = {
+  id?: string;
+  sessionDate: Date | string;
+  startTime?: string | null;
+  endTime?: string | null;
+  sessionType?: $Enums.SessionType;
+  evaluationMode?: $Enums.EvaluationMode;
+  maxScore?: number | null;
+  topic?: string | null;
+  isLocked?: boolean;
+  isChecked?: boolean;
+  checkedAt?: Date | string | null;
+  isDeleted?: boolean;
+  lockedAt?: Date | string | null;
+  lockedById?: string | null;
+  createdAt?: Date | string;
+  deletedAt?: Date | string | null;
+  tenantId: string;
+  groupId: string;
+  roomId: string;
+  teacherId: string;
+  subjectId?: string | null;
+  templateId?: string | null;
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutSessionInput;
+  transactions?: Prisma.CoinTransactionUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type SessionCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.SessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.SessionCreateWithoutNotificationsInput,
+    Prisma.SessionUncheckedCreateWithoutNotificationsInput
+  >;
+};
+
+export type SessionUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<
+    Prisma.SessionUpdateWithoutNotificationsInput,
+    Prisma.SessionUncheckedUpdateWithoutNotificationsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.SessionCreateWithoutNotificationsInput,
+    Prisma.SessionUncheckedCreateWithoutNotificationsInput
+  >;
+  where?: Prisma.SessionWhereInput;
+};
+
+export type SessionUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.SessionWhereInput;
+  data: Prisma.XOR<
+    Prisma.SessionUpdateWithoutNotificationsInput,
+    Prisma.SessionUncheckedUpdateWithoutNotificationsInput
+  >;
+};
+
+export type SessionUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  sessionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  sessionType?:
+    | Prisma.EnumSessionTypeFieldUpdateOperationsInput
+    | $Enums.SessionType;
+  evaluationMode?:
+    | Prisma.EnumEvaluationModeFieldUpdateOperationsInput
+    | $Enums.EvaluationMode;
+  maxScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isChecked?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  checkedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  lockedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lockedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutSessionsNestedInput;
+  group?: Prisma.GroupUpdateOneRequiredWithoutSessionsNestedInput;
+  room?: Prisma.RoomUpdateOneRequiredWithoutSessionsNestedInput;
+  teacher?: Prisma.UserUpdateOneRequiredWithoutLedSessionsNestedInput;
+  subject?: Prisma.SubjectUpdateOneWithoutSessionsNestedInput;
+  template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
+  transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+};
+
+export type SessionUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  sessionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  sessionType?:
+    | Prisma.EnumSessionTypeFieldUpdateOperationsInput
+    | $Enums.SessionType;
+  evaluationMode?:
+    | Prisma.EnumEvaluationModeFieldUpdateOperationsInput
+    | $Enums.EvaluationMode;
+  maxScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isChecked?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  checkedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  lockedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lockedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string;
+  roomId?: Prisma.StringFieldUpdateOperationsInput | string;
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string;
+  subjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
+  transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionCreateManyTenantInput = {
@@ -2519,6 +2742,7 @@ export type SessionUpdateWithoutTenantInput = {
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutTenantInput = {
@@ -2561,6 +2785,7 @@ export type SessionUncheckedUpdateWithoutTenantInput = {
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateManyWithoutTenantInput = {
@@ -2667,6 +2892,7 @@ export type SessionUpdateWithoutTeacherInput = {
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutTeacherInput = {
@@ -2709,6 +2935,7 @@ export type SessionUncheckedUpdateWithoutTeacherInput = {
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateManyWithoutTeacherInput = {
@@ -2815,6 +3042,7 @@ export type SessionUpdateWithoutSubjectInput = {
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutSubjectInput = {
@@ -2857,6 +3085,7 @@ export type SessionUncheckedUpdateWithoutSubjectInput = {
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateManyWithoutSubjectInput = {
@@ -2963,6 +3192,7 @@ export type SessionUpdateWithoutRoomInput = {
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutRoomInput = {
@@ -3005,6 +3235,7 @@ export type SessionUncheckedUpdateWithoutRoomInput = {
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateManyWithoutRoomInput = {
@@ -3111,6 +3342,7 @@ export type SessionUpdateWithoutGroupInput = {
   template?: Prisma.ScheduleTemplateUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutGroupInput = {
@@ -3153,6 +3385,7 @@ export type SessionUncheckedUpdateWithoutGroupInput = {
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateManyWithoutGroupInput = {
@@ -3259,6 +3492,7 @@ export type SessionUpdateWithoutTemplateInput = {
   subject?: Prisma.SubjectUpdateOneWithoutSessionsNestedInput;
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateWithoutTemplateInput = {
@@ -3301,6 +3535,7 @@ export type SessionUncheckedUpdateWithoutTemplateInput = {
   subjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutSessionNestedInput;
   transactions?: Prisma.CoinTransactionUncheckedUpdateManyWithoutSessionNestedInput;
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type SessionUncheckedUpdateManyWithoutTemplateInput = {
@@ -3350,6 +3585,7 @@ export type SessionUncheckedUpdateManyWithoutTemplateInput = {
 export type SessionCountOutputType = {
   attendanceRecords: number;
   transactions: number;
+  notifications: number;
 };
 
 export type SessionCountOutputTypeSelect<
@@ -3360,6 +3596,7 @@ export type SessionCountOutputTypeSelect<
     | boolean
     | SessionCountOutputTypeCountAttendanceRecordsArgs;
   transactions?: boolean | SessionCountOutputTypeCountTransactionsArgs;
+  notifications?: boolean | SessionCountOutputTypeCountNotificationsArgs;
 };
 
 /**
@@ -3393,6 +3630,16 @@ export type SessionCountOutputTypeCountTransactionsArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.CoinTransactionWhereInput;
+};
+
+/**
+ * SessionCountOutputType without action
+ */
+export type SessionCountOutputTypeCountNotificationsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.NotificationWhereInput;
 };
 
 export type SessionSelect<
@@ -3430,6 +3677,7 @@ export type SessionSelect<
     template?: boolean | Prisma.Session$templateArgs<ExtArgs>;
     attendanceRecords?: boolean | Prisma.Session$attendanceRecordsArgs<ExtArgs>;
     transactions?: boolean | Prisma.Session$transactionsArgs<ExtArgs>;
+    notifications?: boolean | Prisma.Session$notificationsArgs<ExtArgs>;
     _count?: boolean | Prisma.SessionCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['session']
@@ -3574,6 +3822,7 @@ export type SessionInclude<
   template?: boolean | Prisma.Session$templateArgs<ExtArgs>;
   attendanceRecords?: boolean | Prisma.Session$attendanceRecordsArgs<ExtArgs>;
   transactions?: boolean | Prisma.Session$transactionsArgs<ExtArgs>;
+  notifications?: boolean | Prisma.Session$notificationsArgs<ExtArgs>;
   _count?: boolean | Prisma.SessionCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type SessionIncludeCreateManyAndReturn<
@@ -3613,6 +3862,7 @@ export type $SessionPayload<
     template: Prisma.$ScheduleTemplatePayload<ExtArgs> | null;
     attendanceRecords: Prisma.$AttendanceRecordPayload<ExtArgs>[];
     transactions: Prisma.$CoinTransactionPayload<ExtArgs>[];
+    notifications: Prisma.$NotificationPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -4294,6 +4544,17 @@ export interface Prisma__SessionClient<
       >
     | Null
   >;
+  notifications<T extends Prisma.Session$notificationsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Session$notificationsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$NotificationPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4927,6 +5188,37 @@ export type Session$transactionsArgs<
   distinct?:
     | Prisma.CoinTransactionScalarFieldEnum
     | Prisma.CoinTransactionScalarFieldEnum[];
+};
+
+/**
+ * Session.notifications
+ */
+export type Session$notificationsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null;
+  where?: Prisma.NotificationWhereInput;
+  orderBy?:
+    | Prisma.NotificationOrderByWithRelationInput
+    | Prisma.NotificationOrderByWithRelationInput[];
+  cursor?: Prisma.NotificationWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.NotificationScalarFieldEnum
+    | Prisma.NotificationScalarFieldEnum[];
 };
 
 /**

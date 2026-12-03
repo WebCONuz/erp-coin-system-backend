@@ -132,7 +132,7 @@ Response:
 }
 ```
 
-> Login **username** orqali (telefon orqali emas). Batafsil: [username-auth-and-profile-api.md](./username-auth-and-profile-api.md)
+> Login **username** orqali (telefon orqali emas).
 
 **200 Response:**
 
@@ -171,7 +171,7 @@ Yangi `access_token` hosil qiladi. `refresh_token` cookie'dan o'qiladi. Body ker
 
 Ruxsat: **barcha rollar**
 
-Tizimga kirgan foydalanuvchining to'liq profili. O'zini tahrirlash: `PATCH /users/me` — batafsil [username-auth-and-profile-api.md](./username-auth-and-profile-api.md).
+Tizimga kirgan foydalanuvchining to'liq profili. O'zini tahrirlash: `PATCH /users/me` (`parentPhone` ni o'quvchi o'zi o'zgartira olmaydi — faqat admin, `PATCH /users/:id`; qarang [telegram-bot-api.md](./telegram-bot-api.md)).
 
 ---
 
@@ -192,7 +192,7 @@ Ruxsat: `admin`, `super_admin`, `teacher`
 | `limit`     | number  | Default: 20                                                |
 | `tenantId`  | UUID    | Faqat `super_admin` uchun                                  |
 
-> Teacher faqat o'z guruhidagi studentlarni ko'radi — `groupId` va `sortBy`/`sortOrder` teacher uchun ham ishlaydi. To'liq tafsilot: [students-list-filters-api.md](./students-list-filters-api.md)
+> Teacher faqat o'z guruhidagi studentlarni ko'radi — `groupId` va `sortBy`/`sortOrder` teacher uchun ham ishlaydi.
 
 ---
 

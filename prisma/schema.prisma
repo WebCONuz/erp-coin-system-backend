@@ -179,6 +179,11 @@ model Tenant {
   roles              Role[]
   auditLogs          AuditLog[]
   idempotencyKeys    IdempotencyKey[]
+  telegramLinks      TelegramLink[]
+  telegramLinkTokens TelegramLinkToken[]
+  telegramLinkRequests TelegramLinkRequest[]
+  notificationSettings TenantNotificationSetting[]
+  notifications      Notification[]
 
   @@map("tenants")
 }
@@ -276,11 +281,19 @@ model User {
   auditLogsCreatedBy        AuditLog[]          @relation("AuditCreatedBy")
   holidaysCreated           Holiday[]
   substituteExceptions      ScheduleException[] @relation("ExceptionSubstituteTeacher")
+  telegramLinks             TelegramLink[]      @relation("TelegramLinkUser")
+  telegramLinkTokens        TelegramLinkToken[] @relation("TelegramTokenUser")
+  telegramLinkRequests      TelegramLinkRequest[] @relation("TelegramRequestUser")
+  telegramTokensCreated     TelegramLinkToken[] @relation("TelegramTokenCreatedBy")
+  notificationSettingsUpdated TenantNotificationSetting[] @relation("NotificationSettingUpdatedBy")
+  notifications             Notification[]      @relation("NotificationStudent")
 
   // Telefon faqat tenant ichida unique — turli tenantlarda bir xil raqamli alohida userlar bo'lishi mumkin
   @@unique([tenantId, phone])
   @@index([tenantId])
   @@index([phone])
+  // Telegram bot ota-onani telefon orqali bog'laganda qidiradi
+  @@index([parentPhone])
   @@index([email])
   @@index([roleId])
   @@map("users")
@@ -652,6 +665,7 @@ model Session {
 
   attendanceRecords AttendanceRecord[]
   transactions      CoinTransaction[]
+  notifications     Notification[]
 
   @@index([tenantId])
   @@index([templateId, sessionDate])
@@ -833,7 +847,8 @@ model Purchase {
   approvedBy  User?   @relation("ApprovedByUser", fields: [approvedById], references: [id])
   deliveredBy User?   @relation("DeliveredByUser", fields: [deliveredById], references: [id])
 
-  transactions CoinTransaction[]
+  transactions  CoinTransaction[]
+  notifications Notification[]
 
   @@index([studentId])
   @@index([rewardId])
@@ -1023,4 +1038,246 @@ model IdempotencyKey {
   @@unique([tenantId, userId, key])
   @@index([expiresAt])
   @@map("idempotency_keys")
+}
+
+// ─────────────────────────────────────────
+// TELEGRAM BOT (bitta umumiy bot: ota-onalar va tenant adminlari)
+// ─────────────────────────────────────────
+
+// parent — ota-ona o'quvchiga bog'lanadi; admin — tenant admini o'z akkauntiga
+enum TelegramLinkKind {
+  parent
+  admin
+}
+
+// invite — admin bergan bir martalik havola/QR; phone — kontakt ulashib `parentPhone` ga mos kelgani
+enum TelegramLinkVia {
+  invite
+  phone
+}
+
+// Xabar turlari — tenant admini va ota-ona sozlamalari shu kalitlar bo'yicha
+// (ro'yxat, auditoriya va standart holat: src/notifications/constants/notification-types.ts)
+enum NotificationType {
+  attendance_absent
+  attendance_late
+  attendance_present
+  homework_missed
+  exam_result
+  purchase_new
+  // Ota-onaga: farzandi sovg'a sotib oldi / xarid tasdiqlandi / topshirildi / bekor qilindi
+  purchase_status
+}
+
+// Navbatdagi hodisa turi: bitta `check` hodisasi (yo'qlama/natija) bir nechta xabar turini qamraydi
+enum NotificationEvent {
+  session_check
+  purchase_new
+  purchase_status
+}
+
+// pending — `sendAfter` kutilmoqda; dispatched — yetkazishlarga tarqatildi; skipped — yuboriladigan narsa yo'q
+enum NotificationStatus {
+  pending
+  dispatched
+  skipped
+}
+
+enum NotificationDeliveryStatus {
+  pending
+  sending
+  sent
+  failed
+  skipped
+}
+
+// Telegram foydalanuvchisi (shaxsiy chat). Tenantga bog'liq emas — bitta ota-ona bir nechta
+// tenantdagi farzandlariga bog'lanishi mumkin (bog'lanishlar — TelegramLink)
+model TelegramAccount {
+  id           String    @id @default(uuid()) @db.Uuid
+  // Telegram user ID — shaxsiy chatda chat ID ham shu
+  telegramId   BigInt    @unique @map("telegram_id")
+  username     String?   @db.VarChar(64)
+  firstName    String?   @map("first_name") @db.VarChar(128)
+  lastName     String?   @map("last_name") @db.VarChar(128)
+  languageCode String?   @map("language_code") @db.VarChar(16)
+  // Foydalanuvchi botni bloklagan (403) — xabar yuborilmaydi; /start bosganda qaytadi
+  isBlocked    Boolean   @default(false) @map("is_blocked")
+  blockedAt    DateTime? @map("blocked_at") @db.Timestamptz
+  lastSeenAt   DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  links        TelegramLink[]
+  deliveries   NotificationDelivery[]
+  linkRequests TelegramLinkRequest[]
+
+  @@map("telegram_accounts")
+}
+
+// Akkaunt ↔ tenant useri bog'lanishi: parent — `userId` o'quvchi, admin — `userId` adminning o'zi.
+// Uzilganda soft delete; qayta ulanganda shu qator tiklanadi (shuning uchun oddiy unique yetarli)
+model TelegramLink {
+  id        String           @id @default(uuid()) @db.Uuid
+  kind      TelegramLinkKind
+  linkedVia TelegramLinkVia  @map("linked_via")
+  // Telefon orqali ulanganda — o'sha paytdagi `parentPhone` (u o'zgarsa bog'lanish uziladi)
+  phone     String?          @db.VarChar(20)
+  isDeleted Boolean          @default(false) @map("is_deleted")
+  deletedAt DateTime?        @map("deleted_at") @db.Timestamptz
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  accountId String @map("account_id") @db.Uuid
+  tenantId  String @map("tenant_id") @db.Uuid
+  userId    String @map("user_id") @db.Uuid
+
+  account     TelegramAccount          @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  tenant      Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user        User                     @relation("TelegramLinkUser", fields: [userId], references: [id])
+  preferences TelegramLinkPreference[]
+
+  @@unique([accountId, userId])
+  @@index([userId])
+  @@index([tenantId, kind])
+  @@map("telegram_links")
+}
+
+// Bir martalik ulash havolasi (`t.me/<bot>?start=<token>`). Token o'zi faqat havolada, DB'da — sha256
+model TelegramLinkToken {
+  id        String           @id @default(uuid()) @db.Uuid
+  tokenHash String           @unique @map("token_hash") @db.VarChar(64)
+  kind      TelegramLinkKind
+  expiresAt DateTime         @map("expires_at") @db.Timestamptz
+  usedAt    DateTime?        @map("used_at") @db.Timestamptz
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz
+
+  tenantId    String @map("tenant_id") @db.Uuid
+  // Kimga ulanadi: parent — o'quvchi, admin — adminning o'zi
+  userId      String @map("user_id") @db.Uuid
+  createdById String @map("created_by") @db.Uuid
+
+  tenant    Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user      User   @relation("TelegramTokenUser", fields: [userId], references: [id])
+  createdBy User   @relation("TelegramTokenCreatedBy", fields: [createdById], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("telegram_link_tokens")
+}
+
+// Admin botda telefon raqamini ulashdi va u admin `phone` iga mos keldi — ulanish darhol
+// bo'lmaydi: admin panelga (parol bilan) kirib tasdiqlaydi. Bitta akkaunt+user — bitta qator
+// (qayta so'ralganda yangilanadi)
+model TelegramLinkRequest {
+  id          String    @id @default(uuid()) @db.Uuid
+  phone       String    @db.VarChar(20)
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz
+  confirmedAt DateTime? @map("confirmed_at") @db.Timestamptz
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  accountId String @map("account_id") @db.Uuid
+  tenantId  String @map("tenant_id") @db.Uuid
+  userId    String @map("user_id") @db.Uuid
+
+  account TelegramAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  tenant  Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user    User            @relation("TelegramRequestUser", fields: [userId], references: [id])
+
+  @@unique([accountId, userId])
+  @@index([userId])
+  @@map("telegram_link_requests")
+}
+
+// Ota-onaning shu farzand bo'yicha o'z sozlamasi (yozuv yo'q — tur standart holatida)
+model TelegramLinkPreference {
+  id      String           @id @default(uuid()) @db.Uuid
+  type    NotificationType
+  enabled Boolean
+
+  linkId String       @map("link_id") @db.Uuid
+  link   TelegramLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@unique([linkId, type])
+  @@map("telegram_link_preferences")
+}
+
+// Tenant admini sozlamasi: tur o'chirilsa — hech kimga yuborilmaydi (yozuv yo'q — standart holat)
+model TenantNotificationSetting {
+  id        String           @id @default(uuid()) @db.Uuid
+  type      NotificationType
+  enabled   Boolean
+  updatedAt DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  tenantId    String  @map("tenant_id") @db.Uuid
+  updatedById String? @map("updated_by") @db.Uuid
+
+  tenant    Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  updatedBy User?  @relation("NotificationSettingUpdatedBy", fields: [updatedById], references: [id])
+
+  @@unique([tenantId, type])
+  @@map("tenant_notification_settings")
+}
+
+// Xabar navbati (outbox): biznes tranzaksiyasi ichida yoziladi, worker `sendAfter` dan keyin
+// joriy holatdan matn yasab yetkazishlarga tarqatadi. Bitta hodisa — bitta qator (`dedupeKey`):
+// yo'qlama qayta saqlansa shu qator yana `pending` bo'ladi
+model Notification {
+  id         String             @id @default(uuid()) @db.Uuid
+  event      NotificationEvent
+  // session_check: `chk:<sessionId>:<studentId>`, purchase_new: `pur:<purchaseId>`
+  dedupeKey  String             @unique @map("dedupe_key") @db.VarChar(100)
+  status     NotificationStatus @default(pending)
+  sendAfter  DateTime           @map("send_after") @db.Timestamptz
+  // Oxirgi tarqatishdagi holat (o'zgarmagan qayta saqlashda xabar takrorlanmaydi)
+  lastState  Json?              @map("last_state")
+  // Kamida bitta xabar ketgan vaqt — keyingi o'zgarish "Tuzatish" sifatida yuboriladi
+  notifiedAt DateTime?          @map("notified_at") @db.Timestamptz
+  createdAt  DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  tenantId   String  @map("tenant_id") @db.Uuid
+  studentId  String? @map("student_id") @db.Uuid
+  sessionId  String? @map("session_id") @db.Uuid
+  purchaseId String? @map("purchase_id") @db.Uuid
+
+  tenant     Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  student    User?                  @relation("NotificationStudent", fields: [studentId], references: [id])
+  session    Session?               @relation(fields: [sessionId], references: [id])
+  purchase   Purchase?              @relation(fields: [purchaseId], references: [id])
+  deliveries NotificationDelivery[]
+
+  @@index([status, sendAfter])
+  @@index([tenantId])
+  @@index([purchaseId])
+  @@map("notifications")
+}
+
+// Bitta hodisaning bitta Telegram akkauntiga yetkazilishi
+model NotificationDelivery {
+  id                String                     @id @default(uuid()) @db.Uuid
+  status            NotificationDeliveryStatus @default(pending)
+  text              String
+  // Inline tugmalar (Telegram reply_markup)
+  replyMarkup       Json?                      @map("reply_markup")
+  attempts          Int                        @default(0) @db.SmallInt
+  nextAttemptAt     DateTime                   @default(now()) @map("next_attempt_at") @db.Timestamptz
+  // `sending` holatida worker shu vaqtgacha egallagan (yiqilsa — boshqa worker qayta oladi)
+  lockedUntil       DateTime?                  @map("locked_until") @db.Timestamptz
+  telegramMessageId BigInt?                    @map("telegram_message_id")
+  lastError         String?                    @map("last_error") @db.VarChar(500)
+  sentAt            DateTime?                  @map("sent_at") @db.Timestamptz
+  createdAt         DateTime                   @default(now()) @map("created_at") @db.Timestamptz
+
+  notificationId String @map("notification_id") @db.Uuid
+  accountId      String @map("account_id") @db.Uuid
+
+  notification Notification    @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  account      TelegramAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@index([notificationId])
+  @@index([accountId])
+  @@map("notification_deliveries")
 }

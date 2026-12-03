@@ -16,6 +16,7 @@ import {
 import { QueryUserDto } from './dto/query-user.dto';
 import * as bcrypt from 'bcrypt';
 import { AuditActionType, Prisma } from 'src/generated/prisma/client';
+import { TelegramLinkKind, TelegramLinkVia } from 'src/generated/prisma/enums';
 import { AuditLogService } from 'src/audit-log/audit-log.service';
 import { AUDIT_ENTITY, definedFields } from 'src/audit-log/utils/audit-entry';
 import { assertCanManageUser, UserManager } from './utils/user-hierarchy';
@@ -612,10 +613,28 @@ export class UsersService {
       await this.assertAssignableRole(dto.roleId, target.tenantId, requester);
     }
 
-    const user = await this.prisma.user.update({
-      where: { id },
-      data: dto,
-      include: { role: true },
+    const parentPhoneChanged =
+      dto.parentPhone !== undefined && dto.parentPhone !== target.parentPhone;
+
+    const user = await this.prisma.$transaction(async (tx) => {
+      const updated = await tx.user.update({
+        where: { id },
+        data: dto,
+        include: { role: true },
+      });
+      // Telegram'da eski raqam orqali ulangan ota-onalar uziladi (havola orqali ulanganlar qoladi)
+      if (parentPhoneChanged) {
+        await tx.telegramLink.updateMany({
+          where: {
+            userId: id,
+            kind: TelegramLinkKind.parent,
+            linkedVia: TelegramLinkVia.phone,
+            isDeleted: false,
+          },
+          data: { isDeleted: true, deletedAt: new Date() },
+        });
+      }
+      return updated;
     });
     if (dto.avatarUrl !== undefined && dto.avatarUrl !== target.avatarUrl) {
       await releaseUnusedUpload(this.prisma, target.avatarUrl);
@@ -782,9 +801,6 @@ export class UsersService {
         ...(dto.username !== undefined ? { username: dto.username } : {}),
         ...(dto.fullName !== undefined ? { fullName: dto.fullName } : {}),
         ...(dto.phone !== undefined ? { phone: dto.phone } : {}),
-        ...(dto.parentPhone !== undefined
-          ? { parentPhone: dto.parentPhone }
-          : {}),
         ...(dto.email !== undefined ? { email: dto.email } : {}),
         ...(dto.avatarUrl !== undefined ? { avatarUrl: dto.avatarUrl } : {}),
       },

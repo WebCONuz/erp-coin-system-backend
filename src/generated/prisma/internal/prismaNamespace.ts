@@ -454,6 +454,14 @@ export const ModelName = {
   EmailLog: 'EmailLog',
   AuditLog: 'AuditLog',
   IdempotencyKey: 'IdempotencyKey',
+  TelegramAccount: 'TelegramAccount',
+  TelegramLink: 'TelegramLink',
+  TelegramLinkToken: 'TelegramLinkToken',
+  TelegramLinkRequest: 'TelegramLinkRequest',
+  TelegramLinkPreference: 'TelegramLinkPreference',
+  TenantNotificationSetting: 'TenantNotificationSetting',
+  Notification: 'Notification',
+  NotificationDelivery: 'NotificationDelivery',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -501,7 +509,15 @@ export type TypeMap<
       | 'emailTemplate'
       | 'emailLog'
       | 'auditLog'
-      | 'idempotencyKey';
+      | 'idempotencyKey'
+      | 'telegramAccount'
+      | 'telegramLink'
+      | 'telegramLinkToken'
+      | 'telegramLinkRequest'
+      | 'telegramLinkPreference'
+      | 'tenantNotificationSetting'
+      | 'notification'
+      | 'notificationDelivery';
     txIsolationLevel: TransactionIsolationLevel;
   };
   model: {
@@ -2481,6 +2497,614 @@ export type TypeMap<
         };
       };
     };
+    TelegramAccount: {
+      payload: Prisma.$TelegramAccountPayload<ExtArgs>;
+      fields: Prisma.TelegramAccountFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TelegramAccountFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TelegramAccountFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>;
+        };
+        findFirst: {
+          args: Prisma.TelegramAccountFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TelegramAccountFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>;
+        };
+        findMany: {
+          args: Prisma.TelegramAccountFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>[];
+        };
+        create: {
+          args: Prisma.TelegramAccountCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>;
+        };
+        createMany: {
+          args: Prisma.TelegramAccountCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TelegramAccountCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>[];
+        };
+        delete: {
+          args: Prisma.TelegramAccountDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>;
+        };
+        update: {
+          args: Prisma.TelegramAccountUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TelegramAccountDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TelegramAccountUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TelegramAccountUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>[];
+        };
+        upsert: {
+          args: Prisma.TelegramAccountUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramAccountPayload>;
+        };
+        aggregate: {
+          args: Prisma.TelegramAccountAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTelegramAccount>;
+        };
+        groupBy: {
+          args: Prisma.TelegramAccountGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TelegramAccountGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TelegramAccountCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TelegramAccountCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TelegramLink: {
+      payload: Prisma.$TelegramLinkPayload<ExtArgs>;
+      fields: Prisma.TelegramLinkFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TelegramLinkFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TelegramLinkFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>;
+        };
+        findFirst: {
+          args: Prisma.TelegramLinkFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TelegramLinkFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>;
+        };
+        findMany: {
+          args: Prisma.TelegramLinkFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>[];
+        };
+        create: {
+          args: Prisma.TelegramLinkCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>;
+        };
+        createMany: {
+          args: Prisma.TelegramLinkCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TelegramLinkCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>[];
+        };
+        delete: {
+          args: Prisma.TelegramLinkDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>;
+        };
+        update: {
+          args: Prisma.TelegramLinkUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TelegramLinkDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TelegramLinkUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TelegramLinkUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>[];
+        };
+        upsert: {
+          args: Prisma.TelegramLinkUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPayload>;
+        };
+        aggregate: {
+          args: Prisma.TelegramLinkAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTelegramLink>;
+        };
+        groupBy: {
+          args: Prisma.TelegramLinkGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TelegramLinkGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TelegramLinkCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TelegramLinkCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TelegramLinkToken: {
+      payload: Prisma.$TelegramLinkTokenPayload<ExtArgs>;
+      fields: Prisma.TelegramLinkTokenFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TelegramLinkTokenFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TelegramLinkTokenFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>;
+        };
+        findFirst: {
+          args: Prisma.TelegramLinkTokenFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TelegramLinkTokenFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>;
+        };
+        findMany: {
+          args: Prisma.TelegramLinkTokenFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>[];
+        };
+        create: {
+          args: Prisma.TelegramLinkTokenCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>;
+        };
+        createMany: {
+          args: Prisma.TelegramLinkTokenCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TelegramLinkTokenCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>[];
+        };
+        delete: {
+          args: Prisma.TelegramLinkTokenDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>;
+        };
+        update: {
+          args: Prisma.TelegramLinkTokenUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TelegramLinkTokenDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TelegramLinkTokenUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TelegramLinkTokenUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>[];
+        };
+        upsert: {
+          args: Prisma.TelegramLinkTokenUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>;
+        };
+        aggregate: {
+          args: Prisma.TelegramLinkTokenAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTelegramLinkToken>;
+        };
+        groupBy: {
+          args: Prisma.TelegramLinkTokenGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TelegramLinkTokenGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TelegramLinkTokenCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TelegramLinkTokenCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TelegramLinkRequest: {
+      payload: Prisma.$TelegramLinkRequestPayload<ExtArgs>;
+      fields: Prisma.TelegramLinkRequestFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TelegramLinkRequestFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TelegramLinkRequestFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>;
+        };
+        findFirst: {
+          args: Prisma.TelegramLinkRequestFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TelegramLinkRequestFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>;
+        };
+        findMany: {
+          args: Prisma.TelegramLinkRequestFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>[];
+        };
+        create: {
+          args: Prisma.TelegramLinkRequestCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>;
+        };
+        createMany: {
+          args: Prisma.TelegramLinkRequestCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TelegramLinkRequestCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>[];
+        };
+        delete: {
+          args: Prisma.TelegramLinkRequestDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>;
+        };
+        update: {
+          args: Prisma.TelegramLinkRequestUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TelegramLinkRequestDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TelegramLinkRequestUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TelegramLinkRequestUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>[];
+        };
+        upsert: {
+          args: Prisma.TelegramLinkRequestUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkRequestPayload>;
+        };
+        aggregate: {
+          args: Prisma.TelegramLinkRequestAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTelegramLinkRequest>;
+        };
+        groupBy: {
+          args: Prisma.TelegramLinkRequestGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TelegramLinkRequestGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TelegramLinkRequestCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TelegramLinkRequestCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TelegramLinkPreference: {
+      payload: Prisma.$TelegramLinkPreferencePayload<ExtArgs>;
+      fields: Prisma.TelegramLinkPreferenceFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TelegramLinkPreferenceFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TelegramLinkPreferenceFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>;
+        };
+        findFirst: {
+          args: Prisma.TelegramLinkPreferenceFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TelegramLinkPreferenceFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>;
+        };
+        findMany: {
+          args: Prisma.TelegramLinkPreferenceFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>[];
+        };
+        create: {
+          args: Prisma.TelegramLinkPreferenceCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>;
+        };
+        createMany: {
+          args: Prisma.TelegramLinkPreferenceCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TelegramLinkPreferenceCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>[];
+        };
+        delete: {
+          args: Prisma.TelegramLinkPreferenceDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>;
+        };
+        update: {
+          args: Prisma.TelegramLinkPreferenceUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>;
+        };
+        deleteMany: {
+          args: Prisma.TelegramLinkPreferenceDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TelegramLinkPreferenceUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TelegramLinkPreferenceUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>[];
+        };
+        upsert: {
+          args: Prisma.TelegramLinkPreferenceUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkPreferencePayload>;
+        };
+        aggregate: {
+          args: Prisma.TelegramLinkPreferenceAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTelegramLinkPreference>;
+        };
+        groupBy: {
+          args: Prisma.TelegramLinkPreferenceGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TelegramLinkPreferenceGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TelegramLinkPreferenceCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TelegramLinkPreferenceCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TenantNotificationSetting: {
+      payload: Prisma.$TenantNotificationSettingPayload<ExtArgs>;
+      fields: Prisma.TenantNotificationSettingFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TenantNotificationSettingFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TenantNotificationSettingFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>;
+        };
+        findFirst: {
+          args: Prisma.TenantNotificationSettingFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TenantNotificationSettingFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>;
+        };
+        findMany: {
+          args: Prisma.TenantNotificationSettingFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>[];
+        };
+        create: {
+          args: Prisma.TenantNotificationSettingCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>;
+        };
+        createMany: {
+          args: Prisma.TenantNotificationSettingCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TenantNotificationSettingCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>[];
+        };
+        delete: {
+          args: Prisma.TenantNotificationSettingDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>;
+        };
+        update: {
+          args: Prisma.TenantNotificationSettingUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TenantNotificationSettingDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TenantNotificationSettingUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TenantNotificationSettingUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>[];
+        };
+        upsert: {
+          args: Prisma.TenantNotificationSettingUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantNotificationSettingPayload>;
+        };
+        aggregate: {
+          args: Prisma.TenantNotificationSettingAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTenantNotificationSetting>;
+        };
+        groupBy: {
+          args: Prisma.TenantNotificationSettingGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TenantNotificationSettingGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TenantNotificationSettingCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TenantNotificationSettingCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    Notification: {
+      payload: Prisma.$NotificationPayload<ExtArgs>;
+      fields: Prisma.NotificationFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>;
+        };
+        findFirst: {
+          args: Prisma.NotificationFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>;
+        };
+        findMany: {
+          args: Prisma.NotificationFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[];
+        };
+        create: {
+          args: Prisma.NotificationCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>;
+        };
+        createMany: {
+          args: Prisma.NotificationCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[];
+        };
+        delete: {
+          args: Prisma.NotificationDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>;
+        };
+        update: {
+          args: Prisma.NotificationUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>;
+        };
+        deleteMany: {
+          args: Prisma.NotificationDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.NotificationUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[];
+        };
+        upsert: {
+          args: Prisma.NotificationUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>;
+        };
+        aggregate: {
+          args: Prisma.NotificationAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotification>;
+        };
+        groupBy: {
+          args: Prisma.NotificationGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.NotificationGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.NotificationCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.NotificationCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    NotificationDelivery: {
+      payload: Prisma.$NotificationDeliveryPayload<ExtArgs>;
+      fields: Prisma.NotificationDeliveryFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationDeliveryFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.NotificationDeliveryFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>;
+        };
+        findFirst: {
+          args: Prisma.NotificationDeliveryFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.NotificationDeliveryFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>;
+        };
+        findMany: {
+          args: Prisma.NotificationDeliveryFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>[];
+        };
+        create: {
+          args: Prisma.NotificationDeliveryCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>;
+        };
+        createMany: {
+          args: Prisma.NotificationDeliveryCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.NotificationDeliveryCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>[];
+        };
+        delete: {
+          args: Prisma.NotificationDeliveryDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>;
+        };
+        update: {
+          args: Prisma.NotificationDeliveryUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>;
+        };
+        deleteMany: {
+          args: Prisma.NotificationDeliveryDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.NotificationDeliveryUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.NotificationDeliveryUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>[];
+        };
+        upsert: {
+          args: Prisma.NotificationDeliveryUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationDeliveryPayload>;
+        };
+        aggregate: {
+          args: Prisma.NotificationDeliveryAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotificationDelivery>;
+        };
+        groupBy: {
+          args: Prisma.NotificationDeliveryGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.NotificationDeliveryGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.NotificationDeliveryCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.NotificationDeliveryCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
   };
 } & {
   other: {
@@ -3011,6 +3635,130 @@ export const IdempotencyKeyScalarFieldEnum = {
 export type IdempotencyKeyScalarFieldEnum =
   (typeof IdempotencyKeyScalarFieldEnum)[keyof typeof IdempotencyKeyScalarFieldEnum];
 
+export const TelegramAccountScalarFieldEnum = {
+  id: 'id',
+  telegramId: 'telegramId',
+  username: 'username',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  languageCode: 'languageCode',
+  isBlocked: 'isBlocked',
+  blockedAt: 'blockedAt',
+  lastSeenAt: 'lastSeenAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TelegramAccountScalarFieldEnum =
+  (typeof TelegramAccountScalarFieldEnum)[keyof typeof TelegramAccountScalarFieldEnum];
+
+export const TelegramLinkScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  linkedVia: 'linkedVia',
+  phone: 'phone',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  accountId: 'accountId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+} as const;
+
+export type TelegramLinkScalarFieldEnum =
+  (typeof TelegramLinkScalarFieldEnum)[keyof typeof TelegramLinkScalarFieldEnum];
+
+export const TelegramLinkTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  kind: 'kind',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  createdById: 'createdById',
+} as const;
+
+export type TelegramLinkTokenScalarFieldEnum =
+  (typeof TelegramLinkTokenScalarFieldEnum)[keyof typeof TelegramLinkTokenScalarFieldEnum];
+
+export const TelegramLinkRequestScalarFieldEnum = {
+  id: 'id',
+  phone: 'phone',
+  expiresAt: 'expiresAt',
+  confirmedAt: 'confirmedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  accountId: 'accountId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+} as const;
+
+export type TelegramLinkRequestScalarFieldEnum =
+  (typeof TelegramLinkRequestScalarFieldEnum)[keyof typeof TelegramLinkRequestScalarFieldEnum];
+
+export const TelegramLinkPreferenceScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  enabled: 'enabled',
+  linkId: 'linkId',
+} as const;
+
+export type TelegramLinkPreferenceScalarFieldEnum =
+  (typeof TelegramLinkPreferenceScalarFieldEnum)[keyof typeof TelegramLinkPreferenceScalarFieldEnum];
+
+export const TenantNotificationSettingScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  enabled: 'enabled',
+  updatedAt: 'updatedAt',
+  tenantId: 'tenantId',
+  updatedById: 'updatedById',
+} as const;
+
+export type TenantNotificationSettingScalarFieldEnum =
+  (typeof TenantNotificationSettingScalarFieldEnum)[keyof typeof TenantNotificationSettingScalarFieldEnum];
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  event: 'event',
+  dedupeKey: 'dedupeKey',
+  status: 'status',
+  sendAfter: 'sendAfter',
+  lastState: 'lastState',
+  notifiedAt: 'notifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  sessionId: 'sessionId',
+  purchaseId: 'purchaseId',
+} as const;
+
+export type NotificationScalarFieldEnum =
+  (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum];
+
+export const NotificationDeliveryScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  text: 'text',
+  replyMarkup: 'replyMarkup',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lockedUntil: 'lockedUntil',
+  telegramMessageId: 'telegramMessageId',
+  lastError: 'lastError',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt',
+  notificationId: 'notificationId',
+  accountId: 'accountId',
+} as const;
+
+export type NotificationDeliveryScalarFieldEnum =
+  (typeof NotificationDeliveryScalarFieldEnum)[keyof typeof NotificationDeliveryScalarFieldEnum];
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc',
@@ -3398,6 +4146,100 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<
 >;
 
 /**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'BigInt'
+>;
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'BigInt[]'
+>;
+
+/**
+ * Reference to a field of type 'TelegramLinkKind'
+ */
+export type EnumTelegramLinkKindFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'TelegramLinkKind'
+>;
+
+/**
+ * Reference to a field of type 'TelegramLinkKind[]'
+ */
+export type ListEnumTelegramLinkKindFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TelegramLinkKind[]'>;
+
+/**
+ * Reference to a field of type 'TelegramLinkVia'
+ */
+export type EnumTelegramLinkViaFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'TelegramLinkVia'
+>;
+
+/**
+ * Reference to a field of type 'TelegramLinkVia[]'
+ */
+export type ListEnumTelegramLinkViaFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TelegramLinkVia[]'>;
+
+/**
+ * Reference to a field of type 'NotificationType'
+ */
+export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'NotificationType'
+>;
+
+/**
+ * Reference to a field of type 'NotificationType[]'
+ */
+export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NotificationType[]'>;
+
+/**
+ * Reference to a field of type 'NotificationEvent'
+ */
+export type EnumNotificationEventFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NotificationEvent'>;
+
+/**
+ * Reference to a field of type 'NotificationEvent[]'
+ */
+export type ListEnumNotificationEventFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NotificationEvent[]'>;
+
+/**
+ * Reference to a field of type 'NotificationStatus'
+ */
+export type EnumNotificationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NotificationStatus'>;
+
+/**
+ * Reference to a field of type 'NotificationStatus[]'
+ */
+export type ListEnumNotificationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NotificationStatus[]'>;
+
+/**
+ * Reference to a field of type 'NotificationDeliveryStatus'
+ */
+export type EnumNotificationDeliveryStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NotificationDeliveryStatus'>;
+
+/**
+ * Reference to a field of type 'NotificationDeliveryStatus[]'
+ */
+export type ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NotificationDeliveryStatus[]'>;
+
+/**
  * Batch Payload for updateMany & deleteMany & createMany
  */
 export type BatchPayload = {
@@ -3581,6 +4423,14 @@ export type GlobalOmitConfig = {
   emailLog?: Prisma.EmailLogOmit;
   auditLog?: Prisma.AuditLogOmit;
   idempotencyKey?: Prisma.IdempotencyKeyOmit;
+  telegramAccount?: Prisma.TelegramAccountOmit;
+  telegramLink?: Prisma.TelegramLinkOmit;
+  telegramLinkToken?: Prisma.TelegramLinkTokenOmit;
+  telegramLinkRequest?: Prisma.TelegramLinkRequestOmit;
+  telegramLinkPreference?: Prisma.TelegramLinkPreferenceOmit;
+  tenantNotificationSetting?: Prisma.TenantNotificationSettingOmit;
+  notification?: Prisma.NotificationOmit;
+  notificationDelivery?: Prisma.NotificationDeliveryOmit;
 };
 
 /* Types for Logging */

@@ -20,6 +20,7 @@ import { GroupsService } from './groups.service';
 import { CreateGroupDto } from './dto/create-group.dto';
 import { UpdateGroupDto } from './dto/update-group.dto';
 import { QueryGroupDto } from './dto/query-group.dto';
+import { QueryGroupDetailDto } from './dto/query-group-detail.dto';
 import { AddStudentDto } from './dto/add-student.dto';
 import { TenantContext } from 'src/auth/decorators/tenant-context.decorator';
 import { CurrentUser } from 'src/auth/decorators/current-user.decorator';
@@ -72,15 +73,25 @@ export class GroupsController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'ID bo‘yicha guruh tafsilotlarini olish' })
+  @ApiOperation({
+    summary:
+      'ID bo‘yicha guruh tafsilotlarini olish (?include=stats — statistika ham shu javobda)',
+  })
   @ApiParam({ name: 'id', format: 'uuid' })
   findOne(
     @Param('id', ParseUUIDPipe) id: string,
     @TenantContext() tenantId: string,
     @CurrentUser('role') role: string,
     @CurrentUser('id') requesterId: string,
+    @Query() query: QueryGroupDetailDto,
   ) {
-    return this.groupsService.findOne(id, tenantId, role, requesterId);
+    return this.groupsService.findOneWithInclude(
+      id,
+      tenantId,
+      query.include,
+      role,
+      requesterId,
+    );
   }
 
   @Get(':id/stats')

@@ -11,6 +11,7 @@ import {
   ParseIntPipe,
   UseGuards,
   HttpCode,
+  Res,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -19,7 +20,9 @@ import {
   ApiParam,
   ApiQuery,
 } from '@nestjs/swagger';
+import { Response } from 'express';
 import { ScheduleService } from './schedule.service';
+import { CALENDAR_GROUP_ID_HEADER } from './constants/calendar';
 import { CreateScheduleTemplateDto } from './dto/create-schedule-template.dto';
 import { UpdateScheduleTemplateDto } from './dto/update-schedule-template.dto';
 import {
@@ -78,19 +81,37 @@ export class ScheduleController {
   @ApiOperation({
     summary: "Oylik kalandar ko'rinishi — bir guruhning oylik dars jadvali",
   })
-  @ApiQuery({ name: 'groupId', required: true })
+  @ApiQuery({
+    name: 'groupId',
+    required: false,
+    description:
+      "Berilmasa — ruxsat etilgan birinchi faol guruh (nomi bo'yicha, GET /lookups dagi tartib). Tanlangan guruh X-Calendar-Group-Id header'ida qaytadi",
+  })
   @ApiQuery({ name: 'year', required: true, example: 2026 })
   @ApiQuery({ name: 'month', required: true, example: 9 })
-  getCalendar(
+  async getCalendar(
     @TenantContext() tenantId: string,
-    @Query('groupId', ParseUUIDPipe) groupId: string,
+    @Query('groupId', new ParseUUIDPipe({ optional: true }))
+    groupId: string | undefined,
     @Query('year', ParseIntPipe) year: number,
     @Query('month', ParseIntPipe) month: number,
     @CurrentUser('role') role: string,
     @CurrentUser('id') requesterId: string,
+    @Res({ passthrough: true }) res: Response,
   ) {
+    // groupId yo'q bo'lsa — standart guruh (frontend /groups ni kutmasdan kalendarni so'raydi)
+    const resolvedGroupId =
+      groupId ??
+      (await this.scheduleService.findDefaultCalendarGroupId(
+        tenantId,
+        role,
+        requesterId,
+      ));
+    if (!resolvedGroupId) return {};
+
+    res.setHeader(CALENDAR_GROUP_ID_HEADER, resolvedGroupId);
     return this.scheduleService.getCalendar(
-      groupId,
+      resolvedGroupId,
       year,
       month,
       tenantId,

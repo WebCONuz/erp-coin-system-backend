@@ -8,6 +8,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateGroupDto } from './dto/create-group.dto';
 import { UpdateGroupDto } from './dto/update-group.dto';
 import { QueryGroupDto } from './dto/query-group.dto';
+import { GroupDetailInclude } from './dto/query-group-detail.dto';
 import { AddStudentDto } from './dto/add-student.dto';
 import { AddStudentsBulkDto } from './dto/add-students-bulk.dto';
 import { Prisma } from 'src/generated/prisma/client';
@@ -25,8 +26,15 @@ import {
   addDays,
   getTenantToday,
   localDateOf,
+  nowInTimeZone,
+  startOfMonth,
   zonedDayStart,
 } from 'src/common/utils/tenant-time';
+import { EFFECTIVE_COIN_TX_WHERE } from 'src/coin-transaction/constants/effective-transaction';
+import {
+  buildMyGroupStats,
+  MY_GROUP_STATS_PERIOD_DAYS,
+} from './utils/my-group-stats';
 
 @Injectable()
 export class GroupsService {
@@ -213,7 +221,27 @@ export class GroupsService {
   ) {
     // Mavjudligi va ko'rish ruxsati findOne'dagi bilan bir xil mantiqda tekshiriladi
     await this.findOne(id, tenantId, requesterRole, requesterId);
+    return this.computeStats(id, tenantId);
+  }
 
+  /**
+   * GET /groups/:id?include=stats — guruh tafsiloti va statistikasi bitta javobda
+   * (ruxsat bir marta tekshiriladi). `stats` — GET /groups/:id/stats bilan bir xil.
+   */
+  async findOneWithInclude(
+    id: string,
+    tenantId: string,
+    include: GroupDetailInclude[] | undefined,
+    requesterRole?: string,
+    requesterId?: string,
+  ) {
+    const group = await this.findOne(id, tenantId, requesterRole, requesterId);
+    if (!include?.includes('stats')) return group;
+    return { ...group, stats: await this.computeStats(id, tenantId) };
+  }
+
+  // Ruxsat tekshirilgandan keyin chaqiriladi
+  private async computeStats(id: string, tenantId: string) {
     const memberships = await this.prisma.groupStudent.findMany({
       where: { groupId: id, isDeleted: false },
       select: { studentId: true },
@@ -369,12 +397,115 @@ export class GroupsService {
       orderBy: { joinedAt: 'desc' },
     });
 
+    if (!memberships.length) return [];
+
+    const { stats, nextSessions } = await this.myGroupsOverview(
+      userId,
+      tenantId,
+      memberships.map((m) => m.group.id),
+    );
+
     return memberships.map((m) => ({
       membershipId: m.id,
       joinedAt: m.joinedAt,
       membershipActive: m.isActive,
       ...m.group,
+      // Kartadagi statistika — frontend endi my-history/me/attendance/dashboard'dan yig'maydi
+      stats: stats.get(m.group.id),
+      nextSession: nextSessions.get(m.group.id) ?? null,
     }));
+  }
+
+  /**
+   * Student guruhlari bo'yicha: shu oydagi coin (tenant oyi), oxirgi 30 kun davomati va
+   * uy vazifasi, eng yaqin (hali tugamagan) dars. So'rovlar soni guruhlar soniga bog'liq
+   * emas, faqat nextSession — har guruhga bitta yengil findFirst (bitta tranzaksiyada).
+   */
+  private async myGroupsOverview(
+    studentId: string,
+    tenantId: string,
+    groupIds: string[],
+  ) {
+    const { tz, today } = await getTenantToday(this.prisma, tenantId);
+    const nowTime = nowInTimeZone(tz).time;
+    const monthStartAt = zonedDayStart(tz, startOfMonth(today));
+    // sessionDate — @db.Date (UTC yarim tun sifatida kodlangan kalendar sana)
+    const todayDate = new Date(today);
+    const periodStart = new Date(addDays(today, -MY_GROUP_STATS_PERIOD_DAYS));
+
+    const [coinRows, attendanceRows, nextSessionList] = await Promise.all([
+      this.prisma.coinTransaction.groupBy({
+        by: ['groupId', 'direction'],
+        where: {
+          tenantId,
+          studentId,
+          groupId: { in: groupIds },
+          createdAt: { gte: monthStartAt },
+          ...EFFECTIVE_COIN_TX_WHERE,
+        },
+        _sum: { amount: true },
+      }),
+      this.prisma.attendanceRecord.findMany({
+        where: {
+          tenantId,
+          studentId,
+          isDeleted: false,
+          session: {
+            groupId: { in: groupIds },
+            isDeleted: false,
+            sessionDate: { gte: periodStart },
+          },
+        },
+        select: {
+          status: true,
+          homeworkDone: true,
+          session: { select: { groupId: true } },
+        },
+      }),
+      this.prisma.$transaction(
+        groupIds.map((groupId) =>
+          this.prisma.session.findFirst({
+            where: {
+              tenantId,
+              groupId,
+              isDeleted: false,
+              // Kelajakdagi kun, yoki bugun — hali tugamagan (vaqti yo'q bo'lsa ham)
+              OR: [
+                { sessionDate: { gt: todayDate } },
+                {
+                  sessionDate: todayDate,
+                  OR: [{ endTime: { gt: nowTime } }, { endTime: null }],
+                },
+              ],
+            },
+            orderBy: [{ sessionDate: 'asc' }, { startTime: 'asc' }],
+            select: {
+              id: true,
+              groupId: true,
+              sessionDate: true,
+              startTime: true,
+              endTime: true,
+              sessionType: true,
+              topic: true,
+              room: { select: { id: true, name: true } },
+              subject: { select: { id: true, name: true } },
+              teacher: { select: { id: true, fullName: true } },
+            },
+          }),
+        ),
+      ),
+    ]);
+
+    const nextSessions = new Map(
+      nextSessionList
+        .filter((s): s is NonNullable<typeof s> => s !== null)
+        .map(({ groupId, ...session }) => [groupId, session]),
+    );
+
+    return {
+      stats: buildMyGroupStats(groupIds, coinRows, attendanceRows),
+      nextSessions,
+    };
   }
 
   async update(id: string, dto: UpdateGroupDto, tenantId: string) {

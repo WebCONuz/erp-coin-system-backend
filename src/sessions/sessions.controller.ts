@@ -169,7 +169,7 @@ export class SessionsController {
   @Roles('admin', 'super_admin', 'teacher')
   @ApiOperation({
     summary:
-      "Yo'qlama formasi uchun o'quvchilar: dars sanasida guruhda bo'lganlar (keyin qo'shilganlar kirmaydi, keyin chiqarilganlar kiradi) + mavjud yozuvlari",
+      "Yo'qlama formasi uchun o'quvchilar: dars sanasida guruhda bo'lganlar (keyin qo'shilganlar kirmaydi, keyin chiqarilganlar kiradi) + mavjud yozuvlari. `session` — GET /sessions/:id bilan bir xil to'liq obyekt",
   })
   @ApiParam({ name: 'id', format: 'uuid' })
   getRoster(

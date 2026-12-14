@@ -28,6 +28,26 @@ import {
   MAX_SESSIONS_PER_USER,
   REFRESH_TOKEN_TTL_MS,
 } from './utils/refresh-session';
+import {
+  resolveActiveTenantId,
+  resolveBootstrapParts,
+  toPurchaseBadges,
+  toRewardLevels,
+} from './utils/me-bootstrap';
+import { listSessionTypes } from 'src/sessions/constants/session-types';
+import { purchasesToHandleWhere } from 'src/purchases/constants/purchases-to-handle';
+import { ACTIVE_REWARD_WHERE } from 'src/rewards/constants/active-reward';
+
+// GET /auth/me dagi `tenant` va `activeTenant` shakli
+const ME_TENANT_SELECT = {
+  id: true,
+  name: true,
+  slug: true,
+  type: true,
+  isActive: true,
+  timezone: true,
+  teacherCoinLimit: true,
+} as const;
 
 // Mavjud bo'lmagan username uchun ham bcrypt.compare ishlashi uchun (timing orqali enumeratsiyaga qarshi).
 // Cost haqiqiy parollar bilan bir xil bo'lishi shart — aks holda javob vaqti farq qiladi
@@ -285,23 +305,73 @@ export class AuthService {
   }
 
   // ─── Me ───────────────────────────────────────────────────────
-  async getMe(userId: string) {
+  /**
+   * Joriy user + frontend har sahifada kerak bo'ladigan sessiya ma'lumotlari ("bootstrap"):
+   * faol tenant (timezone, teacher coin limiti), sessiya turlari, admin badge'lari,
+   * student daraja chegaralari. Shu tufayli frontend `/tenants/:id`, `/tenant-settings`,
+   * `/sessions/types`, `/dashboard/admin` (badge uchun) ni har sahifada chaqirmaydi.
+   * Mavjud maydonlar o'zgarmagan — yangilari qo'shilgan (orqaga moslik).
+   *
+   * `rawTenantId` — `?tenantId=` (faqat super_admin/creator uchun hisobga olinadi).
+   */
+  async getMe(userId: string, rawTenantId?: unknown) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       include: {
         role: true,
         wallet: { select: { balance: true } },
         // Frontend tenant turiga qarab menyu/maydonlarni ko'rsatadi (TenantController faqat super_admin uchun)
-        tenant: { select: { id: true, name: true, slug: true, type: true } },
+        tenant: { select: ME_TENANT_SELECT },
       },
     });
     if (!user) throw new NotFoundException('Foydalanuvchi topilmadi');
+
+    const parts = resolveBootstrapParts(user.role.name);
+    const activeTenantId = resolveActiveTenantId(
+      user.role.name,
+      user.tenantId,
+      rawTenantId,
+    );
+
+    // Qo'shimcha so'rovlar parallel (rolga qarab ko'pi bilan 2 ta yengil so'rov)
+    const [activeTenant, badgeRows, rewardAgg] = await Promise.all([
+      parts.activeTenantFromQuery
+        ? activeTenantId
+          ? this.prisma.tenant.findFirst({
+              where: { id: activeTenantId, isDeleted: false },
+              select: ME_TENANT_SELECT,
+            })
+          : null
+        : user.tenant,
+      parts.badges && activeTenantId
+        ? this.prisma.purchase.groupBy({
+            by: ['status'],
+            where: purchasesToHandleWhere(activeTenantId),
+            _count: { _all: true },
+          })
+        : null,
+      parts.rewardLevels
+        ? this.prisma.reward.aggregate({
+            where: { tenantId: user.tenantId, ...ACTIVE_REWARD_WHERE },
+            _min: { coinPrice: true },
+            _max: { coinPrice: true },
+            _count: { _all: true },
+          })
+        : null,
+    ]);
 
     // Maxfiy maydonlar (parol hash, tokenlar) PrismaService global omit orqali yashirilgan
     return {
       status: 'success',
       message: 'Your full datas',
-      data: user,
+      data: {
+        ...user,
+        activeTenant,
+        sessionTypes: listSessionTypes(),
+        // Tenant topilmasa (super_admin noto'g'ri tenantId) badge ham yo'q
+        badges: badgeRows && activeTenant ? toPurchaseBadges(badgeRows) : null,
+        rewardLevels: rewardAgg ? toRewardLevels(rewardAgg) : null,
+      },
     };
   }
 

@@ -12,6 +12,7 @@ import * as express from 'express';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { UPLOADS_ROOT } from './common/utils/image-upload';
 import { IDEMPOTENCY_REPLAYED_HEADER } from './common/idempotency/idempotency';
+import { CALENDAR_GROUP_ID_HEADER } from './schedule/constants/calendar';
 import { AppLogger } from './common/logger/app.logger';
 import {
   REQUEST_ID_HEADER,
@@ -167,8 +168,13 @@ async function start() {
     },
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
-    // Frontend o'qiy oladigan header'lar: takroriy so'rovga saqlangan javob, so'rov ID'si
-    exposedHeaders: [IDEMPOTENCY_REPLAYED_HEADER, REQUEST_ID_HEADER],
+    // Frontend o'qiy oladigan header'lar: takroriy so'rovga saqlangan javob, so'rov ID'si,
+    // kalendar uchun backend tanlagan guruh
+    exposedHeaders: [
+      IDEMPOTENCY_REPLAYED_HEADER,
+      REQUEST_ID_HEADER,
+      CALENDAR_GROUP_ID_HEADER,
+    ],
   });
 
   // swagger

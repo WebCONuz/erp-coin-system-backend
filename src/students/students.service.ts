@@ -7,6 +7,7 @@ import {
 import { PrismaService } from 'src/prisma/prisma.service';
 import { EFFECTIVE_COIN_TX_WHERE } from 'src/coin-transaction/constants/effective-transaction';
 import { teacherGroupAccessWhere } from 'src/common/utils/teacher-group-access';
+import { ACTIVE_REWARD_WHERE } from 'src/rewards/constants/active-reward';
 import { ArchiveStudentDto } from './dto/archive-student.dto';
 import {
   QueryStudentDto,
@@ -493,6 +494,7 @@ export class StudentsService {
       pendingPurchasesCount,
       recentPurchases,
       rewardPriceAgg,
+      cheapestReward,
     ] = await this.prisma.$transaction([
       this.prisma.coinTransaction.aggregate({
         where: {
@@ -624,10 +626,17 @@ export class StudentsService {
       }),
       // Do'kondagi faol sovg'alarning eng arzon va eng qimmat narxi (GardenPath uchun)
       this.prisma.reward.aggregate({
-        where: { tenantId, isDeleted: false, isActive: true },
+        where: { tenantId, ...ACTIVE_REWARD_WHERE },
         _min: { coinPrice: true },
         _max: { coinPrice: true },
         _count: { _all: true },
+      }),
+      // Eng arzon faol sovg'a — dashboard'dagi "keyingi maqsad" kartasi uchun
+      // (frontend butun /rewards ro'yxatini olmasligi uchun)
+      this.prisma.reward.findFirst({
+        where: { tenantId, ...ACTIVE_REWARD_WHERE },
+        orderBy: [{ coinPrice: 'asc' }, { createdAt: 'asc' }],
+        select: { id: true, title: true, coinPrice: true, imageUrl: true },
       }),
     ]);
 
@@ -673,6 +682,7 @@ export class StudentsService {
         minPrice: rewardPriceAgg._min.coinPrice ?? null,
         maxPrice: rewardPriceAgg._max.coinPrice ?? null,
         activeCount: rewardPriceAgg._count._all,
+        cheapest: cheapestReward,
       },
     };
   }

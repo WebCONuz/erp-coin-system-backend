@@ -3,6 +3,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { EFFECTIVE_COIN_TX_WHERE } from 'src/coin-transaction/constants/effective-transaction';
 import { CoinDirection } from 'src/generated/prisma/enums';
 import { ACTIVE_STUDENT_WHERE } from 'src/common/utils/user-role-checks';
+import { purchasesToHandleWhere } from 'src/purchases/constants/purchases-to-handle';
 import {
   addDays,
   getTenantToday,
@@ -96,11 +97,11 @@ export class DashboardService {
         _sum: { amount: true },
       }),
       this.prisma.purchase.count({
-        where: { status: 'pending', isDeleted: false, tenantId },
+        where: { ...purchasesToHandleWhere(tenantId), status: 'pending' },
       }),
       // Tasdiqlangan, lekin hali talabaga topshirilmagan xaridlar
       this.prisma.purchase.count({
-        where: { status: 'approved', isDeleted: false, tenantId },
+        where: { ...purchasesToHandleWhere(tenantId), status: 'approved' },
       }),
       this.prisma.session.count({
         where: {

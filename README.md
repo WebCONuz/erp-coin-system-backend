@@ -233,6 +233,7 @@ src/
 ├── messages/            # SMS (Eskiz) + email yuborish
 ├── mail/                # SMTP mailer
 ├── audit-log/           # Audit trail (kim, qachon, nima qildi)
+├── lookups/             # Dropdown/filtrlar uchun yengil ro'yxatlar bitta so'rovda (GET /lookups?include=)
 ├── common/
 │   ├── filters/         # Prisma exception filter
 │   ├── utils/           # teacher-group-access, image-upload

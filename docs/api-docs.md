@@ -17,6 +17,7 @@
 - [Auth endpointlari](#auth-endpointlari)
 - [O'quvchilar (Students)](#oquvchilar-students)
 - [Foydalanuvchilar (Users)](#foydalanuvchilar-users)
+- [Lookups (dropdown ro'yxatlari)](#lookups-dropdown-royxatlari)
 - [Guruhlar (Groups)](#guruhlar-groups)
 - [Dars Jadvali (Schedule)](#dars-jadvali-schedule)
 - [Darslar (Sessions)](#darslar-sessions)
@@ -164,6 +165,24 @@ Cookie'larni o'chiradi, refresh token DB dan null qilinadi. Body kerak emas.
 ### `POST /auth/refresh`
 
 Yangi `access_token` hosil qiladi. `refresh_token` cookie'dan o'qiladi. Body kerak emas.
+
+---
+
+### `GET /auth/me`
+
+Ruxsat: **barcha rollar**
+
+Joriy user (rol, hamyon, tenant) + **bootstrap** — frontend har sahifada kerak bo'ladigan ma'lumot:
+
+| Maydon         | Kim uchun                   | Ma'nosi                                                                                                                                            |
+| -------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tenant`       | hamma                       | O'z tenanti: `id, name, slug, type, isActive, timezone, teacherCoinLimit`                                                                          |
+| `activeTenant` | hamma                       | Ishlash kerak bo'lgan tenant (shakli `tenant` bilan bir xil). super_admin/creator — `?tenantId=` dagi; noto'g'ri yoki berilmasa `null` (xato emas) |
+| `sessionTypes` | hamma                       | `GET /sessions/types` bilan bir xil                                                                                                                |
+| `badges`       | admin, super_admin, creator | `{ pendingPurchases, approvedPurchases, purchasesToHandle }`; boshqalarda `null`                                                                   |
+| `rewardLevels` | student                     | `{ minPrice, maxPrice, activeCount }` — daraja chegaralari; boshqalarda `null`                                                                     |
+
+Batafsil: [api-aggregation-api.md](./api-aggregation-api.md#1-get-authme--bootstrap-maydonlari).
 
 ---
 
@@ -321,6 +340,30 @@ Ruxsat: barcha (o'z paroli)
 
 ---
 
+## Lookups (dropdown ro'yxatlari)
+
+### `GET /lookups?include=groups,teachers,...`
+
+Ruxsat: `teacher`, `admin`, `super_admin`, `creator` (student — `403`)
+
+Forma va filtrlar uchun yengil ro'yxatlar bitta so'rovda (sahifalashsiz, faqat so'ralgan to'plamlar):
+
+| Kalit       | teacher                          | Maydonlar                                                                             |
+| ----------- | -------------------------------- | ------------------------------------------------------------------------------------- |
+| `groups`    | ✅ (faqat o'zi kira oladiganlar) | `id, name, courseId, teacherId` — faol                                                |
+| `teachers`  | ❌                               | `id, fullName, isActive` — faol va arxivdagilar                                       |
+| `rooms`     | ✅                               | `id, name, capacity` — faol                                                           |
+| `subjects`  | ✅                               | `id, name` — faol                                                                     |
+| `courses`   | ✅                               | `id, title` — faol                                                                    |
+| `roles`     | ❌                               | `id, name, displayName, level`                                                        |
+| `coinRules` | ✅                               | `id, name, coinAmount, direction, triggerType, sourceType, groupId, isBuiltIn` — faol |
+
+Xatolar: `400 LOOKUP_INCLUDE_REQUIRED` (include bo'sh), `400` (noma'lum kalit), `403 LOOKUP_FORBIDDEN` (`forbidden: [...]`).
+
+Batafsil: [api-aggregation-api.md](./api-aggregation-api.md#2-get-lookups--dropdownlar-bitta-sorovda).
+
+---
+
 ## Guruhlar (Groups)
 
 ### `GET /groups`
@@ -333,6 +376,29 @@ Ruxsat: `admin`, `teacher`
 | `?teacherId=uuid` | O'qituvchi bo'yicha   |
 | `?isActive=true`  | Faol guruhlar         |
 | `?search=text`    | Nom bo'yicha qidirish |
+
+---
+
+### `GET /groups/me`
+
+Ruxsat: **barcha rollar**. Teacher — o'zi kira oladigan guruhlar; student — a'zo bo'lgan guruhlar.
+
+Student uchun har bir guruhda qo'shimcha:
+
+- `stats` — `{ coinThisMonth, attendanceRate, homeworkDone, homeworkTotal, periodDays }`. Coin — joriy oy (tenant timezone'i). Davomat va uy vazifasi — oxirgi 30 kun. Yozuv bo'lmasa `attendanceRate: null`.
+- `nextSession` — eng yaqin hali tugamagan dars (`room`, `subject`, `teacher` bilan) yoki `null`.
+
+Batafsil: [api-aggregation-api.md](./api-aggregation-api.md#4-get-groupsme-student--statistika-va-keyingi-dars).
+
+---
+
+### `GET /groups/:id`
+
+Ruxsat: `admin`, `super_admin`, `teacher` (kira oladigan guruh), `student` (a'zo bo'lgan guruh)
+
+| Query            |                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------ |
+| `?include=stats` | Javobga `stats` qo'shiladi — `GET /groups/:id/stats` bilan bir xil (ikkala so'rov o'rniga bitta) |
 
 ---
 
@@ -469,11 +535,13 @@ Barcha query parametrlar optional:
 
 Ruxsat: `admin`, `teacher`
 
-| Query     | Tur    |              |
-| --------- | ------ | ------------ |
-| `groupId` | UUID   | **required** |
-| `year`    | number | **required** |
-| `month`   | number | **required** |
+| Query     | Tur    |                                                                                                        |
+| --------- | ------ | ------------------------------------------------------------------------------------------------------ |
+| `groupId` | UUID   | ixtiyoriy — berilmasa ruxsat etilgan birinchi faol guruh (nomi bo'yicha, `GET /lookups` → `groups[0]`) |
+| `year`    | number | **required**                                                                                           |
+| `month`   | number | **required**                                                                                           |
+
+Qaysi guruhning kalendari qaytgani `X-Calendar-Group-Id` response header'ida keladi (tana o'zgarmagan). Faol guruh umuman bo'lmasa: `{}` va header yo'q.
 
 **200 Response** — faqat o'sha guruhning dars kunlari qaytadi (dars bo'lmagan kunlar kelmaydi):
 
@@ -758,6 +826,14 @@ Body kerak emas.
 Ruxsat: `admin`, `teacher`
 
 Shu darsning yo'qlama yozuvlari.
+
+---
+
+### `GET /sessions/:id/roster`
+
+Ruxsat: `admin`, `super_admin`, `teacher`
+
+Yo'qlama formasi uchun: `session` — `GET /sessions/:id` bilan bir xil to'liq obyekt (sessiya sahifasi faqat shu so'rovni chaqira oladi), `students` — dars sanasida guruhda bo'lgan o'quvchilar va ularning yozuvlari (`record`, `coinAwarded`).
 
 ---
 

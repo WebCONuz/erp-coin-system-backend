@@ -54,6 +54,7 @@ import {
   SESSION_ERROR_CODES,
   SESSION_MANAGED_SOURCE_TYPES,
   SESSION_TYPE_CONFIG,
+  listSessionTypes,
   resolveEvaluationMode,
 } from './constants/session-types';
 
@@ -137,12 +138,7 @@ export class SessionsService {
 
   // 0. SESSIYA TURLARI VA ULARNING TEKSHIRISH REJIMLARI (frontend formasi uchun)
   getTypes() {
-    return Object.entries(SESSION_TYPE_CONFIG).map(([type, config]) => ({
-      type,
-      defaultMode: config.defaultMode,
-      allowedModes: config.allowedModes,
-      scoredSourceType: config.scoredSourceType,
-    }));
+    return listSessionTypes();
   }
 
   // Boshqa jadvaldan kelgan ID'lar shu tenantga tegishliligini tekshirish
@@ -1423,14 +1419,9 @@ export class SessionsService {
       a.student.fullName.localeCompare(b.student.fullName),
     );
 
-    return {
-      session: {
-        id: session.id,
-        sessionDate: session.sessionDate,
-        evaluationMode: session.evaluationMode,
-      },
-      students,
-    };
+    // `session` — GET /sessions/:id bilan bir xil to'liq obyekt: sessiya sahifasi ikkala
+    // so'rov o'rniga faqat roster'ni chaqira oladi (oldingi id/sessionDate/evaluationMode ham bor)
+    return { session, students };
   }
 
   // 7. YO'QLAMA / NATIJALAR RO'YXATINI OLISH

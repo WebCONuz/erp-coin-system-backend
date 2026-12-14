@@ -7,8 +7,9 @@ import {
   Req,
   HttpCode,
   UseGuards,
+  Query,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { Response, Request } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
@@ -79,9 +80,22 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
-  @ApiOperation({ summary: "Joriy foydalanuvchi ma'lumotlari" })
-  getMe(@CurrentUser('id') userId: string) {
-    return this.authService.getMe(userId);
+  @ApiOperation({
+    summary:
+      "Joriy foydalanuvchi ma'lumotlari + bootstrap (faol tenant, sessiya turlari, admin badge'lari, student daraja chegaralari)",
+  })
+  @ApiQuery({
+    name: 'tenantId',
+    required: false,
+    description:
+      "Faqat super_admin/creator: faol tenant. Noto'g'ri yoki berilmasa — activeTenant: null (xato emas)",
+  })
+  getMe(
+    @CurrentUser('id') userId: string,
+    // DTO emas: noto'g'ri qiymat 400 bermasligi kerak (me — har sahifadagi bootstrap so'rovi)
+    @Query('tenantId') rawTenantId?: unknown,
+  ) {
+    return this.authService.getMe(userId, rawTenantId);
   }
 
   @Public()

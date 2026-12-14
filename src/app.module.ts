@@ -28,6 +28,7 @@ import { AUTH_THROTTLER } from './auth/throttle/auth-throttle';
 import { HealthModule } from './health/health.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { TelegramModule } from './telegram/telegram.module';
+import { LookupsModule } from './lookups/lookups.module';
 import { RequestContextInterceptor } from './common/interceptors/request-context.interceptor';
 import { validateEnv } from './config/env.validation';
 
@@ -81,6 +82,7 @@ import { validateEnv } from './config/env.validation';
     HealthModule,
     NotificationsModule,
     TelegramModule,
+    LookupsModule,
   ],
   controllers: [],
   providers: [

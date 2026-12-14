@@ -39,6 +39,21 @@ export const SESSION_TYPE_CONFIG: Record<SessionType, SessionTypeConfig> = {
   },
 };
 
+export interface SessionTypeInfo extends SessionTypeConfig {
+  type: SessionType;
+}
+
+// Frontend formasi uchun turlar ro'yxati (GET /sessions/types va GET /auth/me → sessionTypes).
+// Statik konstanta — DB'ga murojaat qilmaydi.
+export function listSessionTypes(): SessionTypeInfo[] {
+  return (Object.keys(SESSION_TYPE_CONFIG) as SessionType[]).map((type) => ({
+    type,
+    defaultMode: SESSION_TYPE_CONFIG[type].defaultMode,
+    allowedModes: SESSION_TYPE_CONFIG[type].allowedModes,
+    scoredSourceType: SESSION_TYPE_CONFIG[type].scoredSourceType,
+  }));
+}
+
 // Sessiya tekshiruvi boshqaradigan (qayta saqlashda bekor qilinib, qayta
 // yaratiladigan) tranzaksiya manbalari — rejim bo'yicha
 export const SESSION_MANAGED_SOURCE_TYPES: Record<

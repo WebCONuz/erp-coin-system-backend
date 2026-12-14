@@ -603,6 +603,32 @@ export class ScheduleService {
 
   // ─── Calendar (oylik ko'rinish) ────────────────────────────────
 
+  /**
+   * Kalendar uchun standart guruh: ruxsat etilgan birinchi faol guruh nomi bo'yicha.
+   * Filtr va tartib GET /lookups → groups bilan bir xil — frontend ro'yxatidagi birinchi
+   * guruh bilan mos keladi. Guruh yo'q bo'lsa `null`.
+   */
+  async findDefaultCalendarGroupId(
+    tenantId: string,
+    requesterRole?: string,
+    requesterId?: string,
+  ): Promise<string | null> {
+    if (requesterRole === 'teacher' && !requesterId) return null;
+    const group = await this.prisma.group.findFirst({
+      where: {
+        tenantId,
+        isDeleted: false,
+        isActive: true,
+        ...(requesterRole === 'teacher' && requesterId
+          ? teacherGroupAccessWhere(requesterId)
+          : {}),
+      },
+      orderBy: { name: 'asc' },
+      select: { id: true },
+    });
+    return group?.id ?? null;
+  }
+
   async getCalendar(
     groupId: string,
     year: number,
